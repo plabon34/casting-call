@@ -22,20 +22,25 @@ function renderList() {
     list.append(button);
   }
   if(!list.children.length) list.textContent='No matching records.';
-  byId('add').hidden=collection!=='notices';
+  byId('add').hidden=collection==='stories';
+  byId('add').textContent=collection==='talents'?'New talent':'New notice';
 }
 function edit(record) {
   selected=record;dirty=false;
-  byId('heading').textContent=record.isNew?'New notice':labels[collection];
+  byId('heading').textContent=record.isNew?byId('add').textContent:labels[collection];
   byId('fields').replaceChildren();
-  for(const [key,title,rule] of fields[collection]) {
+  const editableFields=[...fields[collection]];
+  if(collection==='talents' && record.id.startsWith('talent-')) {
+    editableFields.push(['portraitUrl','Portrait URL (optional, HTTPS)','url'],['about','Biography (optional)',2000]);
+  }
+  for(const [key,title,rule] of editableFields) {
     const wrap=document.createElement('div'), label=document.createElement('label');
     label.htmlFor='field-'+key;label.textContent=title;
     const control=document.createElement(Array.isArray(rule)?'select':rule>250?'textarea':'input');
     if(Array.isArray(rule)) rule.forEach(value=>control.add(new Option(value,value)));
-    else if(rule==='date') control.type='date';
+    else if(rule==='date' || rule==='url') control.type=rule;
     else control.maxLength=rule;
-    control.id=label.htmlFor;control.name=key;control.required=true;
+    control.id=label.htmlFor;control.name=key;control.required=!['portraitUrl','about'].includes(key);
     let value=record[key] ?? '';
     if(key==='deadline' && !value && record.month) {
       const [month,year]=record.month.split(' ');
@@ -44,7 +49,7 @@ function edit(record) {
     }
     control.value=value;wrap.append(label,control);byId('fields').append(wrap);
   }
-  byId('save').textContent=record.isNew?'Publish notice':'Save changes';
+  byId('save').textContent=record.isNew?(collection==='talents'?'Publish talent':'Publish notice'):'Save changes';
   byId('save').disabled=true;renderList();status('');
 }
 function switchCollection(kind) {
@@ -54,7 +59,13 @@ function switchCollection(kind) {
 }
 document.querySelector('nav').onclick=e=>{const kind=e.target.closest('button')?.dataset.kind;if(kind && catalog && discard())switchCollection(kind);};
 byId('search').oninput=renderList;
-byId('add').onclick=()=>{if(discard())edit({id:'notice-'+crypto.randomUUID(),isNew:true,type:'Casting call',status:'Open'});};
+byId('add').onclick=()=>{
+  if(!discard())return;
+  byId('search').value='';
+  const record=collection==='talents'?{id:'talent-'+crypto.randomUUID()}:{id:'notice-'+crypto.randomUUID(),type:'Casting call',status:'Open'};
+  edit({...record,isNew:true});
+  byId('fields').querySelector('input').focus();
+};
 form.oninput=()=>{dirty=true;byId('save').disabled=saving;status('Unsaved changes');};
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
 form.onsubmit=async event=>{

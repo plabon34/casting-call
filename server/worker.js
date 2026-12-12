@@ -32,13 +32,27 @@ async function save(request, env, collection, id) {
   let input;
   try { input=JSON.parse(text); } catch { return json({error:'Invalid entry.'},400); }
   if (!input || !Number.isSafeInteger(input.revision) || input.revision < 0 || !input.fields) return json({error:'Invalid revision or fields.'},400);
-  if (!base[collection].some(item=>item.id===id) && !(collection==='notices' && /^notice-[a-f0-9-]{36}$/.test(id))) return json({error:'Unknown record.'},404);
+  const manualTalent=collection==='talents' && /^talent-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id);
+  if (!manualTalent && !base[collection].some(item=>item.id===id) && !(collection==='notices' && /^notice-[a-f0-9-]{36}$/.test(id))) return json({error:'Unknown record.'},404);
   const fields={};
   for (const [key,rule] of Object.entries(allowed[collection])) {
     const value=input.fields[key];
     if (typeof value!=='string' || !value.trim() || (Array.isArray(rule) ? !rule.includes(value) : value.trim().length>rule))
       return json({error:'Check the '+key+' field.'},400);
     fields[key]=value.trim();
+  }
+  if (manualTalent) {
+    const {about='',portraitUrl=''}=input.fields;
+    if(typeof about!=='string' || about.length>2000 || typeof portraitUrl!=='string' || portraitUrl.length>2048)
+      return json({error:'Check the portrait URL and biography length.'},400);
+    fields.about=about.trim();
+    fields.portraitUrl=portraitUrl.trim();
+    if(fields.portraitUrl) {
+      let url;
+      try { url=new URL(fields.portraitUrl); } catch {}
+      if(url?.protocol!=='https:' || url.username || url.password) return json({error:'Enter an HTTPS image URL.'},400);
+      fields.portraitUrl=url.href;
+    }
   }
   if (collection==='notices') {
     const date=new Date(fields.deadline+'T00:00:00Z');
