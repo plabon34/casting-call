@@ -49,7 +49,8 @@ function mount() {
     const width = height * camera.aspect;
     const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight) * 1.035;
     portrait.scale.set(image.naturalWidth * scale, image.naturalHeight * scale, 1);
-    const focalY = parseFloat(getComputedStyle(image).objectPosition.split(' ')[1]) / 100;
+    const [focalX, focalY] = getComputedStyle(image).objectPosition.split(' ').map(value => parseFloat(value) / 100);
+    portrait.position.x = (portrait.scale.x - width) * (0.5 - focalX);
     portrait.position.y = (portrait.scale.y - height) * (focalY - 0.5);
     texture.needsUpdate = true;
     draw();

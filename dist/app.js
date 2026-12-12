@@ -22,7 +22,25 @@ function talentCard(t){return `<button class="cc-talent" data-talent="${t.id}" a
 function storyCard(s){return `<button class="cc-story" data-story="${s.id}"><div class="cc-story-art ${s.art===-1?'cc-type-art':''}">${s.art===-1?'Be seen.<br>Be yourself.':imageTag(s.art,'Editorial placeholder')}${s.type==='Videos'?'<span class="cc-play" aria-hidden="true">▷</span>':''}</div><p>${s.type==='Videos'?'FILM':'JOURNAL'} · ${esc(s.time)}</p><h3>${esc(s.title)}</h3></button>`;}
 const heroImage="assets/portrait-5.jpg";
 function heroImageTag(){return `<img src="${heroImage}" alt="Editorial portrait of a fictional Bangladeshi performer against a continuous deep-plum studio background">`;}
-function home(){return `<section class="cc-landing" aria-label="Casting Call introduction"><div class="cc-landing-image">${heroImageTag()}</div><div class="cc-landing-content"><p class="cc-eyebrow">Independent casting · Bangladesh</p><h1>Casting<br><em>Call.</em></h1><p class="cc-landing-description">Talent for film, television<br>and everything in between.</p><div class="cc-landing-actions">${action('Find a talent','talents')}<button class="cc-text-button" data-page="contact">Contact us</button><button class="cc-text-button cc-landing-subscribe" data-page="subscribe">Subscribe</button></div><p class="cc-landing-formats">Film &nbsp; / &nbsp; Television &nbsp; / &nbsp; Commercials</p></div><div class="cc-director-note">${imageTag(2,'Placeholder for your female casting director')}<div><p>Casting Director</p><button class="cc-text-button" data-director>Meet the director</button><small>Portrait placeholder</small></div></div></section><section class="cc-partners" aria-labelledby="cc-partners-heading"><div class="cc-partners-label"><h2 id="cc-partners-heading">Our Partners</h2><p>Partner logos to be supplied</p></div><div class="cc-partner-logos" aria-label="Partner logo placeholders">${[1,2,3,4].map(i=>`<div class="cc-partner-logo" aria-label="Partner logo placeholder ${i}"><span>PARTNER</span><small>LOGO</small></div>`).join('')}</div></section>`;}
+function home() {
+  return `<section class="cc-landing" aria-labelledby="landing-title">
+    <div class="cc-landing-image">${heroImageTag()}</div>
+    <div class="cc-landing-content">
+      <p class="cc-eyebrow">Independent casting &nbsp;/&nbsp; Bangladesh</p>
+      <h1 id="landing-title">Find your<br><em>next lead.</em></h1>
+      <p class="cc-landing-description">Discover performers for film, television and commercials.</p>
+      <div class="cc-landing-actions">
+        ${action('Explore talent', 'talents')}
+        <button class="cc-text-button" data-page="contact">Enquire about a project</button>
+      </div>
+    </div>
+  </section>
+  <section class="cc-featured cc-section" aria-labelledby="featured-title">
+    <div class="cc-section-head"><div><p class="cc-eyebrow">Talent directory</p><h2 id="featured-title">On the roster.</h2></div>
+    <button class="cc-text-button" data-page="talents">View all talent</button></div>
+    <div class="cc-grid">${talents.slice(0, 4).map(talentCard).join('')}</div>
+  </section>`;
+}
 
 function select(name,label,options){return `<label>${label}<select data-filter="${name}" aria-label="${label}">${options.map(o=>`<option value="${o}" ${state.filters[name]===o?'selected':''}>${o==='All'?'All '+label.toLowerCase():o}</option>`).join('')}</select></label>`;}
 function filtered(){let f=state.filters;return talents.filter(t=>(!f.q||t.name.toLowerCase().includes(f.q.toLowerCase()))&&(f.gender==='All'||t.gender===f.gender)&&(f.city==='All'||t.city===f.city)&&(f.lang==='All'||t.lang===f.lang)&&(f.skill==='All'||t.skill===f.skill)&&(f.letter==='All'||t.name.startsWith(f.letter))&&(f.age==='All'||(t.age>=Number(f.age.split('–')[0])&&t.age<=Number(f.age.split('–')[1])))).sort((a,b)=>a.name.localeCompare(b.name));}
