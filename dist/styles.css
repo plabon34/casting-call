@@ -113,6 +113,13 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
 #casting-call-design .cc-featured { padding-block: clamp(2.8rem,5vw,5rem); }
 #casting-call-design .cc-section-head h2 { font-size: clamp(2.6rem,4.2vw,4.8rem); letter-spacing: -.055em; }
 #casting-call-design .cc-section-head .cc-eyebrow { color: var(--cc-muted); letter-spacing: .14em; }
+#casting-call-design .cc-grid > .cc-talent {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-items: start;
+}
 #casting-call-design .cc-talent .cc-portrait { border-radius: .65rem; }
 #casting-call-design .cc-talent h3 { font: 500 clamp(1.2rem,1.7vw,1.65rem)/1.2 Georgia,serif; margin: .9rem 0 .25rem; }
 #casting-call-design .cc-talent p { color: var(--cc-muted); font-size: .9rem; }
