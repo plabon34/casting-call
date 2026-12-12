@@ -24,7 +24,18 @@ const heroImage="assets/portrait-5.jpg";
 function heroImageTag(){return `<img src="${heroImage}" alt="Editorial portrait of a fictional Bangladeshi performer against a continuous deep-plum studio background">`;}
 function home() {
   return `<section class="cc-landing" aria-labelledby="landing-title">
-    <div class="cc-landing-image">${heroImageTag()}</div>
+    <div class="cc-casting-carousel" role="region" aria-roledescription="carousel" aria-label="Casting portraits">
+      <div class="cc-slide-window"><div class="cc-slide-track">
+        <div class="cc-slide">${heroImageTag()}</div>
+        ${images.map((_, i) => `<div class="cc-slide" aria-hidden="true">${imageTag(i, 'Illustrative portrait of ' + talents.find(t => t.photo === i).name)}</div>`).join('')}
+      </div></div>
+      <div class="cc-slide-controls">
+        <button type="button" data-slide="prev" aria-label="Previous portrait">‹</button>
+        <span data-position>1 / ${images.length + 1}</span>
+        <button type="button" data-slide="next" aria-label="Next portrait">›</button>
+        <button type="button" data-slide="play" aria-label="Pause slideshow">Ⅱ</button>
+      </div>
+    </div>
     <div class="cc-landing-content">
       <p class="cc-eyebrow">Independent casting &nbsp;/&nbsp; Bangladesh</p>
       <h1 id="landing-title">Find your<br><em>next lead.</em></h1>
