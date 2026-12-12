@@ -14,6 +14,7 @@ function mount() {
   const slides = [...track.children];
   const play = carousel.querySelector('[data-slide="play"]');
   const position = carousel.querySelector('[data-position]');
+  const previews = carousel.querySelectorAll('[data-preview]');
   const controller = new AbortController();
   const options = { signal: controller.signal };
   const matrix = new Matrix4();
@@ -36,6 +37,11 @@ function mount() {
     track.style.transform = 'translateX(-' + (100 * index) + '%)';
     slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== index)));
     position.textContent = (index + 1) + ' / ' + slides.length;
+    for (const preview of previews) {
+      const nextIndex = (index + Number(preview.dataset.preview)) % slides.length;
+      preview.querySelector('img').src = slides[nextIndex].querySelector('img').src;
+      preview.setAttribute('aria-label', 'Show portrait ' + (nextIndex + 1));
+    }
     schedule();
   }
   function manual(direction) {
@@ -43,6 +49,8 @@ function mount() {
     advance(direction);
   }
   carousel.addEventListener('click', event => {
+    const preview = event.target.closest('[data-preview]');
+    if (preview) return manual(Number(preview.dataset.preview));
     const action = event.target.closest('[data-slide]')?.dataset.slide;
     if (action === 'play') { paused = !paused; schedule(); }
     if (action === 'prev') manual(-1);

@@ -174,3 +174,80 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
   #casting-call-design .cc-landing-content { width: 100%; }
 }
 @media(prefers-reduced-motion: reduce) { .cc-slide-track { transition: none; } }
+
+/* The lead portrait and upcoming frames share a responsive contact sheet. */
+#casting-call-design {
+  --studio-sans: "Segoe UI", Arial, sans-serif;
+  --studio-edge: clamp(1rem, 3.4vw, 4rem);
+  font-family: var(--studio-sans);
+}
+#casting-call-design .cc-header,
+#casting-call-design[data-page=home] .cc-header {
+  padding: .85rem var(--studio-edge);
+  border-bottom: 1px solid color-mix(in srgb, var(--cc-paper) 18%, transparent);
+}
+#casting-call-design .cc-header .cc-logo { letter-spacing: -.025em; }
+#casting-call-design .cc-header .cc-subscribe-nav { border-radius: .55rem; }
+@media(min-width:851px) {
+  #casting-call-design .cc-header nav {
+    gap: .15rem; padding: .22rem; border-radius: .65rem;
+    background: var(--cc-deep);
+  }
+  #casting-call-design .cc-header nav button { min-height: 2.35rem; padding: .35rem .9rem; border-radius: .42rem; }
+  #casting-call-design .cc-header nav button:is(:hover,[aria-current=page]) {
+    background: var(--cc-paper); color: var(--cc-deep); text-decoration: none;
+  }
+}
+#casting-call-design .cc-landing {
+  display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: var(--studio-edge); align-items: center;
+  padding: clamp(1.4rem,3vw,3.5rem) var(--studio-edge);
+  min-height: 0; background: var(--cc-aub);
+}
+#casting-call-design .cc-landing-content {
+  grid-column: 1; grid-row: 1; width: auto; max-width: 38rem; padding: 1rem 0;
+}
+#casting-call-design .cc-landing h1 {
+  font-family: var(--studio-sans); font-size: clamp(4rem,7.4vw,8rem);
+  line-height: .94; margin: 1.35rem 0; letter-spacing: -.075em;
+}
+#casting-call-design .cc-casting-carousel {
+  position: relative; inset: auto; grid-column: 2; grid-row: 1;
+  width: 100%; height: clamp(24rem,34vw,36rem);
+  display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+  gap: .55rem; background: transparent; border-radius: .7rem;
+}
+.cc-portrait-previews { display: grid; grid-template-rows: repeat(2,minmax(0,1fr)); gap: .55rem; min-height: 0; }
+.cc-slide-window, .cc-portrait-previews button { border-radius: .55rem; }
+.cc-portrait-previews button { border: 0; padding: 0; overflow: hidden; background: var(--cc-deep); }
+#casting-call-design .cc-portrait-previews img { width: 100%; height: 100%; object-position: 50% 30%; }
+.cc-portrait-previews button:focus-visible { outline-offset: -5px !important; }
+.cc-slide-controls { right: auto; left: .7rem; bottom: .7rem; }
+#casting-call-design .cc-featured { padding: clamp(2.8rem,5vw,5rem) var(--studio-edge); }
+#casting-call-design .cc-section-head { border-bottom: 1px solid var(--cc-line); padding-bottom: 1.1rem; margin-bottom: 1.4rem; }
+#casting-call-design .cc-section-head h2, #casting-call-design .cc-page-intro h1 {
+  font-family: var(--studio-sans); font-weight: 550; letter-spacing: -.06em; line-height: 1.03;
+}
+#casting-call-design .cc-section-head h2 { font-size: clamp(2.5rem,4vw,4.5rem); }
+#casting-call-design .cc-talent h3 { font-family: var(--studio-sans); font-weight: 600; letter-spacing: -.035em; }
+#casting-call-design .cc-talent .cc-portrait { border-radius: .6rem; }
+#casting-call-design .cc-page-intro { padding-block: clamp(2.4rem,5vw,5rem); }
+#casting-call-design .cc-page-intro h1 { max-width: 21ch; font-size: clamp(2.6rem,5.7vw,6rem); }
+#casting-call-design .cc-story-art, #casting-call-design .cc-plan, #casting-call-design .cc-lock,
+#casting-call-design .cc-dialog, #casting-call-design .cc-profile-photo img { border-radius: .8rem; }
+#casting-call-design .cc-notice time { border-left: 3px solid var(--cc-green); padding-left: .65rem; }
+#casting-call-design .cc-form :is(input:not([type=checkbox]),select,textarea) { border-radius: .5rem; }
+@media(max-width:850px) {
+  #casting-call-design .cc-casting-carousel { grid-template-columns: 1fr; height: clamp(20rem,46vw,27rem); }
+  .cc-portrait-previews { display: none; }
+  #casting-call-design .cc-landing { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  #casting-call-design .cc-landing h1 { font-size: clamp(3.7rem,8vw,5rem); }
+}
+@media(max-width:600px) {
+  #casting-call-design .cc-landing { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem; padding-block: 1.8rem 1rem; }
+  #casting-call-design .cc-landing-content { order: -1; padding: 0; width: 100%; }
+  #casting-call-design .cc-landing h1 { font-size: clamp(3.6rem,12vw,4.7rem); margin: .85rem 0; }
+  #casting-call-design .cc-landing-actions { margin-top: 1.15rem; }
+  #casting-call-design .cc-casting-carousel { height: clamp(18rem,75vw,25rem); grid-template-columns: minmax(0,2.25fr) minmax(0,1fr); }
+  .cc-portrait-previews { display: grid; }
+}
