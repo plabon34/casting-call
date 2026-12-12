@@ -1,0 +1,394 @@
+{
+  "photoIds": [
+    1239288,
+    1516680,
+    1181686,
+    2379004,
+    415829,
+    1681010,
+    1065084,
+    614810,
+    1036623,
+    220453,
+    1130626,
+    1040881,
+    1181519,
+    1043473,
+    1181690,
+    1222271,
+    1542085,
+    1300402,
+    1382731,
+    2182970,
+    1587009,
+    1040945,
+    1840608,
+    697509,
+    1858175,
+    3778603,
+    2613260,
+    1484810,
+    3760854,
+    1462980,
+    733872,
+    874158,
+    774909,
+    2078265,
+    1181424,
+    1183266
+  ],
+  "talents": [
+    {
+      "id": "aisha",
+      "name": "Aisha Rahman",
+      "kind": "Actor",
+      "gender": "Female",
+      "age": 25,
+      "city": "Dhaka",
+      "lang": "Bangla",
+      "skill": "Dance",
+      "photo": 0,
+      "bio": "A screen and stage performer drawn to grounded characters and emotionally layered stories. Aisha works across independent film, television and commercial productions.",
+      "height": "165 cm",
+      "weight": "54 kg",
+      "hair": "Dark brown",
+      "eyes": "Brown",
+      "body": "Slim",
+      "years": "5 years"
+    },
+    {
+      "id": "arif",
+      "name": "Arif Hasan",
+      "kind": "Actor",
+      "gender": "Male",
+      "age": 31,
+      "city": "Dhaka",
+      "lang": "Bangla",
+      "skill": "Stage combat",
+      "photo": 1,
+      "bio": "A versatile performer with a background in theatre, physical performance and screen acting. Arif brings a quiet intensity to contemporary drama.",
+      "height": "178 cm",
+      "weight": "74 kg",
+      "hair": "Brown",
+      "eyes": "Brown",
+      "body": "Athletic",
+      "years": "8 years"
+    },
+    {
+      "id": "farhan",
+      "name": "Farhan Ahmed",
+      "kind": "Actor / Model",
+      "gender": "Male",
+      "age": 27,
+      "city": "Chattogram",
+      "lang": "English",
+      "skill": "Swimming",
+      "photo": 3,
+      "bio": "An actor and model exploring contemporary characters across film, fashion and commercial storytelling.",
+      "height": "181 cm",
+      "weight": "76 kg",
+      "hair": "Dark brown",
+      "eyes": "Brown",
+      "body": "Athletic",
+      "years": "4 years"
+    },
+    {
+      "id": "meher",
+      "name": "Meher Chowdhury",
+      "kind": "Actor",
+      "gender": "Female",
+      "age": 29,
+      "city": "Dhaka",
+      "lang": "Bangla",
+      "skill": "Singing",
+      "photo": 4,
+      "bio": "A theatre-trained actor and vocalist with an interest in character-driven films and ensemble productions.",
+      "height": "168 cm",
+      "weight": "58 kg",
+      "hair": "Black",
+      "eyes": "Brown",
+      "body": "Slim",
+      "years": "6 years"
+    },
+    {
+      "id": "nabila",
+      "name": "Nabila Islam",
+      "kind": "Actor / Presenter",
+      "gender": "Female",
+      "age": 34,
+      "city": "Sylhet",
+      "lang": "English",
+      "skill": "Dance",
+      "photo": 2,
+      "bio": "An expressive performer and presenter working across screen, live events and brand films.",
+      "height": "163 cm",
+      "weight": "55 kg",
+      "hair": "Brown",
+      "eyes": "Brown",
+      "body": "Average",
+      "years": "9 years"
+    },
+    {
+      "id": "zayan",
+      "name": "Zayan Khan",
+      "kind": "Actor",
+      "gender": "Male",
+      "age": 22,
+      "city": "Dhaka",
+      "lang": "Bangla",
+      "skill": "Swimming",
+      "photo": 5,
+      "bio": "An emerging screen performer interested in coming-of-age stories and contemporary drama.",
+      "height": "176 cm",
+      "weight": "68 kg",
+      "hair": "Brown",
+      "eyes": "Brown",
+      "body": "Slim",
+      "years": "2 years"
+    },
+    {
+      "id": "lina-zaman",
+      "name": "Lina Zaman",
+      "photo": 6,
+      "kind": "Actor",
+      "city": "Dhaka"
+    },
+    {
+      "id": "rafi-ahmed",
+      "name": "Rafi Ahmed",
+      "photo": 7,
+      "kind": "Actor",
+      "city": "Sylhet"
+    },
+    {
+      "id": "tisha-noor",
+      "name": "Tisha Noor",
+      "photo": 8,
+      "kind": "Presenter",
+      "city": "Dhaka"
+    },
+    {
+      "id": "fahim-karim",
+      "name": "Fahim Karim",
+      "photo": 9,
+      "kind": "Actor",
+      "city": "Chattogram"
+    },
+    {
+      "id": "sana-ali",
+      "name": "Sana Ali",
+      "photo": 10,
+      "kind": "Actor",
+      "city": "Dhaka"
+    },
+    {
+      "id": "rayhan-haque",
+      "name": "Rayhan Haque",
+      "photo": 11,
+      "kind": "Model",
+      "city": "Sylhet"
+    },
+    {
+      "id": "maya-faruk",
+      "name": "Maya Faruk",
+      "photo": 12,
+      "kind": "Presenter",
+      "city": "Chattogram"
+    },
+    {
+      "id": "adil-khan",
+      "name": "Adil Khan",
+      "photo": 13,
+      "kind": "Model",
+      "city": "Dhaka"
+    },
+    {
+      "id": "ira-kabir",
+      "name": "Ira Kabir",
+      "photo": 14,
+      "kind": "Actor",
+      "city": "Sylhet"
+    },
+    {
+      "id": "samir-islam",
+      "name": "Samir Islam",
+      "photo": 15,
+      "kind": "Presenter",
+      "city": "Dhaka"
+    },
+    {
+      "id": "rina-anwar",
+      "name": "Rina Anwar",
+      "photo": 16,
+      "kind": "Actor",
+      "city": "Chattogram"
+    },
+    {
+      "id": "omar-basir",
+      "name": "Omar Basir",
+      "photo": 17,
+      "kind": "Actor",
+      "city": "Dhaka"
+    },
+    {
+      "id": "nila-akhtar",
+      "name": "Nila Akhtar",
+      "photo": 18,
+      "kind": "Model",
+      "city": "Dhaka"
+    },
+    {
+      "id": "tahmid-amin",
+      "name": "Tahmid Amin",
+      "photo": 19,
+      "kind": "Presenter",
+      "city": "Sylhet"
+    },
+    {
+      "id": "sara-mahmood",
+      "name": "Sara Mahmood",
+      "photo": 20,
+      "kind": "Actor",
+      "city": "Dhaka"
+    },
+    {
+      "id": "imran-bari",
+      "name": "Imran Bari",
+      "photo": 21,
+      "kind": "Model",
+      "city": "Chattogram"
+    },
+    {
+      "id": "rumi-sen",
+      "name": "Rumi Sen",
+      "photo": 22,
+      "kind": "Actor",
+      "city": "Sylhet"
+    },
+    {
+      "id": "rehan-mir",
+      "name": "Rehan Mir",
+      "photo": 23,
+      "kind": "Actor",
+      "city": "Dhaka"
+    },
+    {
+      "id": "mira-anam",
+      "name": "Mira Anam",
+      "photo": 24,
+      "kind": "Presenter",
+      "city": "Dhaka"
+    },
+    {
+      "id": "ashik-alam",
+      "name": "Ashik Alam",
+      "photo": 25,
+      "kind": "Actor",
+      "city": "Chattogram"
+    },
+    {
+      "id": "elina-rauf",
+      "name": "Elina Rauf",
+      "photo": 26,
+      "kind": "Model",
+      "city": "Sylhet"
+    },
+    {
+      "id": "sohan-malik",
+      "name": "Sohan Malik",
+      "photo": 27,
+      "kind": "Actor",
+      "city": "Dhaka"
+    },
+    {
+      "id": "anika-huq",
+      "name": "Anika Huq",
+      "photo": 28,
+      "kind": "Actor",
+      "city": "Chattogram"
+    },
+    {
+      "id": "naveed-arman",
+      "name": "Naveed Arman",
+      "photo": 29,
+      "kind": "Presenter",
+      "city": "Dhaka"
+    },
+    {
+      "id": "leena-bashir",
+      "name": "Leena Bashir",
+      "photo": 30,
+      "kind": "Actor",
+      "city": "Sylhet"
+    }
+  ],
+  "stories": [
+    {
+      "id": "first-frame",
+      "type": "Videos",
+      "title": "Before the first frame.",
+      "desc": "Conversations on character, courage and the first audition.",
+      "time": "6 min watch",
+      "art": 0
+    },
+    {
+      "id": "self-tape",
+      "type": "Blog posts",
+      "title": "A better self-tape starts with you.",
+      "desc": "A practical guide to a clear, confident audition.",
+      "time": "4 min read",
+      "art": -1
+    },
+    {
+      "id": "director",
+      "type": "Videos",
+      "title": "The art of seeing someone.",
+      "desc": "Inside the casting room with a director.",
+      "time": "8 min watch",
+      "art": 2
+    },
+    {
+      "id": "portfolio",
+      "type": "Blog posts",
+      "title": "Five photos. One honest portrait.",
+      "desc": "Choosing a portfolio that tells casting teams who you are.",
+      "time": "3 min read",
+      "art": 4
+    }
+  ],
+  "notices": [
+    {
+      "id": "film",
+      "title": "Independent feature film",
+      "type": "Casting call",
+      "status": "Open",
+      "date": "18",
+      "month": "DEC 2026",
+      "detail": "Screen actors · Playing age 22–35 · Bangla · Dhaka",
+      "body": "Illustrative casting notice. Seeking grounded performers for a contemporary independent feature. Rehearsal and shoot dates, remuneration, role descriptions and production credits will appear here when confirmed.",
+      "open": true
+    },
+    {
+      "id": "workshop",
+      "title": "Working with the camera",
+      "type": "Workshop",
+      "status": "Open",
+      "date": "22",
+      "month": "DEC 2026",
+      "detail": "A practical screen acting session · Dhaka",
+      "body": "Illustrative workshop notice. A small-group session on camera awareness, eyelines and self-tape preparation. The final listing will include instructor details, location, accessibility information and any fee.",
+      "open": true
+    },
+    {
+      "id": "commercial",
+      "title": "Lifestyle campaign",
+      "type": "Casting call",
+      "status": "Closed",
+      "date": "28",
+      "month": "NOV 2026",
+      "detail": "Commercial · All genders · Dhaka",
+      "body": "This illustrative casting call has closed. Applications are no longer being accepted.",
+      "open": false
+    }
+  ]
+}
