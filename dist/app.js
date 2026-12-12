@@ -68,9 +68,6 @@ function home() {
           <img src="${src}" alt="Casting portrait ${i + 1} of ${carouselImages.length}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
         </div>`).join('')}
       </div></div>
-      <div class="cc-portrait-previews">
-        ${[1, 2].map(offset => `<button type="button" data-preview="${offset}" aria-label="Show portrait ${offset + 1}"><img src="${carouselImages[offset]}" alt=""></button>`).join('')}
-      </div>
       <div class="cc-slide-controls">
         <button type="button" data-slide="prev" aria-label="Previous portrait">‹</button>
         <span data-position>1 / ${carouselImages.length}</span>
