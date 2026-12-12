@@ -18,6 +18,38 @@ const talents=[
 {id:'nabila',name:'Nabila Islam',kind:'Actor / Presenter',gender:'Female',age:34,city:'Sylhet',lang:'English',skill:'Dance',photo:2,bio:'An expressive performer and presenter working across screen, live events and brand films.',height:'163 cm',weight:'55 kg',hair:'Brown',eyes:'Brown',body:'Average',years:'9 years'},
 {id:'zayan',name:'Zayan Khan',kind:'Actor',gender:'Male',age:22,city:'Dhaka',lang:'Bangla',skill:'Swimming',photo:5,bio:'An emerging screen performer interested in coming-of-age stories and contemporary drama.',height:'176 cm',weight:'68 kg',hair:'Brown',eyes:'Brown',body:'Slim',years:'2 years'}
 ];
+// Fictional directory entries accompany the licensed stock portraits.
+const additionalProfiles = [
+  [6, 'Lina Zaman', 'Actor', 'Dhaka'],
+  [7, 'Rafi Ahmed', 'Actor', 'Sylhet'],
+  [8, 'Tisha Noor', 'Presenter', 'Dhaka'],
+  [9, 'Fahim Karim', 'Actor', 'Chattogram'],
+  [10, 'Sana Ali', 'Actor', 'Dhaka'],
+  [11, 'Rayhan Haque', 'Model', 'Sylhet'],
+  [12, 'Maya Faruk', 'Presenter', 'Chattogram'],
+  [13, 'Adil Khan', 'Model', 'Dhaka'],
+  [14, 'Ira Kabir', 'Actor', 'Sylhet'],
+  [15, 'Samir Islam', 'Presenter', 'Dhaka'],
+  [16, 'Rina Anwar', 'Actor', 'Chattogram'],
+  [17, 'Omar Basir', 'Actor', 'Dhaka'],
+  [18, 'Nila Akhtar', 'Model', 'Dhaka'],
+  [19, 'Tahmid Amin', 'Presenter', 'Sylhet'],
+  [20, 'Sara Mahmood', 'Actor', 'Dhaka'],
+  [21, 'Imran Bari', 'Model', 'Chattogram'],
+  [22, 'Rumi Sen', 'Actor', 'Sylhet'],
+  [23, 'Rehan Mir', 'Actor', 'Dhaka'],
+  [24, 'Mira Anam', 'Presenter', 'Dhaka'],
+  [25, 'Ashik Alam', 'Actor', 'Chattogram'],
+  [26, 'Elina Rauf', 'Model', 'Sylhet'],
+  [27, 'Sohan Malik', 'Actor', 'Dhaka'],
+  [28, 'Anika Huq', 'Actor', 'Chattogram'],
+  [29, 'Naveed Arman', 'Presenter', 'Dhaka'],
+  [30, 'Leena Bashir', 'Actor', 'Sylhet']
+];
+for (const [photo, name, kind, city] of additionalProfiles) {
+  talents.push({ id: name.toLowerCase().replaceAll(' ', '-'), name, photo, kind, city });
+}
+const carouselImages = images.slice(31);
 const stories=[{id:'first-frame',type:'Videos',title:'Before the first frame.',desc:'Conversations on character, courage and the first audition.',time:'6 min watch',art:0},{id:'self-tape',type:'Blog posts',title:'A better self-tape starts with you.',desc:'A practical guide to a clear, confident audition.',time:'4 min read',art:-1},{id:'director',type:'Videos',title:'The art of seeing someone.',desc:'Inside the casting room with a director.',time:'8 min watch',art:2},{id:'portfolio',type:'Blog posts',title:'Five photos. One honest portrait.',desc:'Choosing a portfolio that tells casting teams who you are.',time:'3 min read',art:4}];
 const notices=[{id:'film',title:'Independent feature film',type:'Casting call',status:'Open',date:'18',month:'DEC 2026',detail:'Screen actors · Playing age 22–35 · Bangla · Dhaka',body:'Illustrative casting notice. Seeking grounded performers for a contemporary independent feature. Rehearsal and shoot dates, remuneration, role descriptions and production credits will appear here when confirmed.',open:true},{id:'workshop',title:'Working with the camera',type:'Workshop',status:'Open',date:'22',month:'DEC 2026',detail:'A practical screen acting session · Dhaka',body:'Illustrative workshop notice. A small-group session on camera awareness, eyelines and self-tape preparation. The final listing will include instructor details, location, accessibility information and any fee.',open:true},{id:'commercial',title:'Lifestyle campaign',type:'Casting call',status:'Closed',date:'28',month:'NOV 2026',detail:'Commercial · All genders · Dhaka',body:'This illustrative casting call has closed. Applications are no longer being accepted.',open:false}];
 const regSteps=['Personal','Appearance','Experience','Preferences','Media','Review'];
@@ -32,16 +64,16 @@ function home() {
   return `<section class="cc-landing" aria-labelledby="landing-title">
     <div class="cc-casting-carousel" role="region" aria-roledescription="carousel" aria-label="Casting portraits">
       <div class="cc-slide-window"><div class="cc-slide-track">
-        ${images.map((src, i) => `<div class="cc-slide" aria-hidden="${i !== 0}">
-          <img src="${src}" alt="Casting portrait ${i + 1} of ${images.length}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+        ${carouselImages.map((src, i) => `<div class="cc-slide" aria-hidden="${i !== 0}">
+          <img src="${src}" alt="Casting portrait ${i + 1} of ${carouselImages.length}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
         </div>`).join('')}
       </div></div>
       <div class="cc-portrait-previews">
-        ${[1, 2].map(offset => `<button type="button" data-preview="${offset}" aria-label="Show portrait ${offset + 1}"><img src="${images[offset]}" alt=""></button>`).join('')}
+        ${[1, 2].map(offset => `<button type="button" data-preview="${offset}" aria-label="Show portrait ${offset + 1}"><img src="${carouselImages[offset]}" alt=""></button>`).join('')}
       </div>
       <div class="cc-slide-controls">
         <button type="button" data-slide="prev" aria-label="Previous portrait">‹</button>
-        <span data-position>1 / ${images.length}</span>
+        <span data-position>1 / ${carouselImages.length}</span>
         <button type="button" data-slide="next" aria-label="Next portrait">›</button>
         <button type="button" data-slide="play" aria-label="Pause slideshow">Ⅱ</button>
       </div>
@@ -68,7 +100,18 @@ function filtered(){let f=state.filters;return talents.filter(t=>(!f.q||t.name.t
 function renderResults(){let list=filtered();root.querySelector('#cc-results').innerHTML=list.length?list.map(talentCard).join(''):'<div class="cc-empty"><h2>No matching talents.</h2><p>Try another letter or clear your filters.</p></div>';root.querySelector('#cc-count').textContent=`${list.length} ${list.length===1?'talent':'talents'} · Sorted A–Z by stage name`;root.querySelectorAll('[data-letter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.letter===state.filters.letter)));}
 function roster(){return intro('Discover your next collaborator','Presence. Personality. Possibility.','Explore our performers by name, playing age, language, location and craft.')+`<section class="cc-filter-area"><div class="cc-filters"><label>Search by name<input data-search placeholder="Search talents" aria-label="Search talents" value="${esc(state.filters.q)}"></label>${select('gender','Gender',['All','Female','Male','Non-binary'])}${select('age','Playing age',['All','18–24','25–34','35–44','45–65'])}${select('city','Location',['All','Dhaka','Chattogram','Sylhet'])}${select('lang','Language',['All','Bangla','English'])}</div><details style="margin-top:15px"><summary style="font-size:13px">More filters</summary><div style="max-width:230px;margin-top:12px">${select('skill','Skills',['All','Dance','Singing','Stage combat','Swimming'])}</div></details><div class="cc-alpha" aria-label="Alphabet filter">${['All',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l=>`<button data-letter="${l}" aria-pressed="${l===state.filters.letter}" ${l!=='All'&&!talents.some(t=>t.name.startsWith(l))?'disabled':''}>${l}</button>`).join('')}</div></section><section class="cc-section"><div class="cc-resultline"><p id="cc-count" aria-live="polite"></p><button class="cc-text-button" data-clear>Clear filters</button></div><div class="cc-grid" id="cc-results"></div></section>`;}
 function detailRows(rows){return `<dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`;}
-function profile(){let t=talents.find(x=>x.id===state.talentId)||talents[0];return `<section class="cc-section"><button class="cc-back" data-page="talents">Back to all talents</button><div class="cc-profile-photo"><button data-photo="0" aria-label="Enlarge portrait for ${t.name}">${imageTag(t.photo,'Illustrative portrait for '+t.name)}</button></div><p class="cc-gallery-note">Stock portrait for an illustrative profile.</p><div class="cc-profile-title"><div><p class="cc-eyebrow">${t.kind} / ${t.city}</p><h1>${t.name}</h1><p>Bangladesh · Playing age ${t.age-3}–${t.age+3}</p></div><div class="cc-actions" style="margin:0"><button class="cc-button cc-dark" data-showreel>${state.member?'Watch showreel':'Watch showreel · Members'}</button><button class="cc-text-button" data-enquire>Enquire about ${t.name.split(' ')[0]}</button></div></div><div class="cc-bio"><div><h2>About ${t.name.split(' ')[0]}</h2><p>${t.bio}</p></div><div><p class="cc-eyebrow">At a glance</p><p style="margin-top:12px">${t.lang} · English<br>${t.kind} · ${t.city}<br>${t.skill}</p></div></div>${state.member?fullProfile(t):`<section class="cc-lock"><div><p class="cc-eyebrow">There’s more to the story</p><h2>See the complete performer.</h2><p>Subscribe to unlock showreels, credits, training, physical characteristics, skills and project preferences. All bookings go through Casting Call.</p></div><button class="cc-button cc-dark" data-gate>Explore full profile</button></section>`}</section>`;}
+function profile(){
+  const t = talents.find(x=>x.id===state.talentId) || talents[0];
+  if (!t.bio) {
+    return `<section class="cc-section">
+      <button class="cc-back" data-page="talents">Back to all talents</button>
+      <div class="cc-profile-photo"><button data-photo="0" aria-label="Enlarge portrait for ${t.name}">${imageTag(t.photo,'Illustrative portrait for '+t.name)}</button></div>
+      <p class="cc-gallery-note">Stock portrait for an illustrative profile.</p>
+      <div class="cc-profile-title"><div><p class="cc-eyebrow">${t.kind} / ${t.city}</p><h1>${t.name}</h1></div>
+      <button class="cc-text-button" data-enquire>Enquire about ${t.name.split(' ')[0]}</button></div>
+    </section>`;
+  }
+  return `<section class="cc-section"><button class="cc-back" data-page="talents">Back to all talents</button><div class="cc-profile-photo"><button data-photo="0" aria-label="Enlarge portrait for ${t.name}">${imageTag(t.photo,'Illustrative portrait for '+t.name)}</button></div><p class="cc-gallery-note">Stock portrait for an illustrative profile.</p><div class="cc-profile-title"><div><p class="cc-eyebrow">${t.kind} / ${t.city}</p><h1>${t.name}</h1><p>Bangladesh · Playing age ${t.age-3}–${t.age+3}</p></div><div class="cc-actions" style="margin:0"><button class="cc-button cc-dark" data-showreel>${state.member?'Watch showreel':'Watch showreel · Members'}</button><button class="cc-text-button" data-enquire>Enquire about ${t.name.split(' ')[0]}</button></div></div><div class="cc-bio"><div><h2>About ${t.name.split(' ')[0]}</h2><p>${t.bio}</p></div><div><p class="cc-eyebrow">At a glance</p><p style="margin-top:12px">${t.lang} · English<br>${t.kind} · ${t.city}<br>${t.skill}</p></div></div>${state.member?fullProfile(t):`<section class="cc-lock"><div><p class="cc-eyebrow">There’s more to the story</p><h2>See the complete performer.</h2><p>Subscribe to unlock showreels, credits, training, physical characteristics, skills and project preferences. All bookings go through Casting Call.</p></div><button class="cc-button cc-dark" data-gate>Explore full profile</button></section>`}</section>`;}
 function fullProfile(t){return `<p class="cc-message">Member preview active · Professional profile unlocked. Personal and representative contact details remain private.</p><section class="cc-details"><h2>Personal & professional overview</h2>${detailRows([['Stage name',t.name],['Nationality','Bangladeshi'],['Base city',t.city],['Experience',t.years],['Representation','Casting Call · Agency represented'],['Languages','Bangla (native), English (fluent)'],['Accents / dialects','Standard Bangla; regional dialect on request'],['Special skills',t.skill],['Training','Screen acting & theatre workshop · Sample'],['Website / professional links','Available after agency approval']])}</section><section class="cc-details"><h2>Physical characteristics</h2>${detailRows([['Height',t.height],['Weight',t.weight],['Hair colour',t.hair],['Eye colour',t.eyes],['Skin tone','As shown in approved photographs'],['Body type',t.body],['Tattoos','None declared'],['Piercings','None declared'],['Distinctive features','None declared']])}</section><section class="cc-details"><h2>Selected credits</h2><table class="cc-table"><thead><tr><th>Production</th><th>Role</th><th>Format</th><th>Year</th></tr></thead><tbody><tr><td>The Other Shore · Sample</td><td>Lead</td><td>Short film</td><td>2025</td></tr><tr><td>A City in Motion · Sample</td><td>Supporting</td><td>Television</td><td>2024</td></tr><tr><td>On This Stage · Sample</td><td>Ensemble</td><td>Theatre</td><td>2023</td></tr><tr><td>Lifestyle campaign · Sample</td><td>Featured performer</td><td>Commercial</td><td>2025</td></tr></tbody></table></section><section class="cc-details"><h2>Awards & recognition</h2><p style="font-size:14px">Awards and nominations will be listed here after verification. No sample awards claimed.</p></section><section class="cc-details"><h2>Preferences & availability</h2>${detailRows([['Preferred genres','Drama, comedy, contemporary fiction'],['Availability','Confirm with Casting Call'],['Travel','Domestic and international'],['Relocation','Project dependent'],['Stunts','Subject to role and safety review'],['Scene boundaries','Discuss privately with the agency'],['Promotional interviews','With prior approval'],['Image / video promotion','With project-specific consent']])}</section><section class="cc-details"><h2>Additional information</h2><p style="font-size:14px">Agency-approved professional notes appear here. Identity documents, exact address, birth date, blood group, private scene boundaries and emergency contacts are agency-only.</p><div class="cc-actions"><button class="cc-button cc-dark" data-enquire>Send a casting enquiry</button><button class="cc-text-button" data-page="privacy">Understand profile access</button></div></section>`;}
 function magazine(){let list=stories.filter(s=>state.magazine==='All'||s.type===state.magazine);return intro('The Casting Call Magazine','Beyond the audition.','Stories from the casting room. Conversations with performers. Notes on the craft.')+`<section class="cc-section"><div class="cc-chips" aria-label="Magazine categories">${['All','Videos','Blog posts'].map(x=>`<button data-mag="${x}" aria-pressed="${state.magazine===x}">${x}</button>`).join('')}</div><div class="cc-stories">${list.map(storyCard).join('')}</div><p class="cc-gallery-note" style="margin-top:30px">Editorial samples · Publishing supports video links and written or externally linked blog posts.</p></section>`;}
 function noticeBoard(){return intro('Opportunities & announcements','The Notice Board.','Casting calls, workshops and updates from Casting Call.')+`<section class="cc-section"><div class="cc-chips" aria-label="Notice categories">${['All','Casting call','Workshop'].map(x=>`<button data-notice-filter="${x}" aria-pressed="${state.notice===x}">${x}</button>`).join('')}</div>${notices.filter(n=>state.notice==='All'||state.notice===n.type).map(n=>`<article class="cc-notice"><time><strong>${n.date}</strong>${n.month}</time><div><span class="cc-badge ${!n.open?'cc-closed':''}">${n.status} · ${n.type}</span><h2>${n.title}</h2><p>${n.detail}</p></div><button class="cc-text-button" data-notice="${n.id}">View details</button></article>`).join('')}<p class="cc-gallery-note">All opportunities and deadlines shown are illustrative.</p></section>`;}
