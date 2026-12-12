@@ -86,52 +86,42 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
 
 /* Studio identity */
 #casting-call-design {
-  --cc-paper: #f8f7f2;
-  --cc-green: #cedcab;
-  --cc-deep: #271524;
-  --cc-muted: #655c65;
   --gutter: clamp(1.25rem, 5vw, 6rem);
 }
 #casting-call-design .cc-header,
 #casting-call-design[data-page=home] .cc-header {
-  position: relative; inset: auto; padding: 1rem var(--gutter); background: var(--cc-paper);
-  color: var(--cc-deep); border-bottom: 1px solid #d7d2d3;
+  position: relative; inset: auto; padding: 1rem var(--gutter); background: var(--cc-aub);
+  color: var(--cc-paper); border-bottom: 0;
 }
-#casting-call-design .cc-header .cc-mark { color: #586344; }
-#casting-call-design .cc-header .cc-dot { color: #67784d; }
-#casting-call-design .cc-header nav button { color: var(--cc-deep); font-size: .92rem; }
-#casting-call-design .cc-header nav button[aria-current=page] { color: #3c4932; text-decoration-color: currentColor; }
-#casting-call-design .cc-header .cc-subscribe-nav { background: var(--cc-deep); color: white; border: 0; }
-#casting-call-design .cc-menu-toggle { color: var(--cc-deep); }
+#casting-call-design .cc-header nav button { color: inherit; font-size: .92rem; }
 #casting-call-design .cc-button { border-radius: 2rem; font-weight: 600; }
-#casting-call-design .cc-landing { min-height: clamp(32rem, 42vw, 44rem); align-items: center; background: #321423; }
+#casting-call-design .cc-landing { min-height: clamp(32rem, 42vw, 44rem); align-items: center; background: #30212b; }
 #casting-call-design .cc-landing-image { inset: 0; }
 #casting-call-design .cc-landing-image img { filter: none; object-position: 50% 27%; }
-#casting-call-design .cc-landing:before { background: linear-gradient(90deg,#24101e80,transparent 68%); }
+#casting-call-design .cc-landing:before { content: none; }
 #casting-call-design .cc-landing-content { width: 58%; max-width: none; padding: 3.75rem var(--gutter); }
-#casting-call-design .cc-landing .cc-eyebrow { color: #e0e5cd; font-size: .78rem; letter-spacing: .14em; }
+#casting-call-design .cc-landing .cc-eyebrow { color: #cccbbd; font-size: .78rem; letter-spacing: .14em; }
 #casting-call-design .cc-landing h1 {
   font: 600 clamp(4.6rem,7.8vw,8.5rem)/.92 Arial,Helvetica,sans-serif;
   letter-spacing: -.075em; margin: 1.7rem 0 1.3rem;
 }
 #casting-call-design .cc-landing h1 em { font: italic 400 1.08em/.95 Georgia,serif; letter-spacing: -.075em; color: var(--cc-green); }
-#casting-call-design .cc-landing-description { max-width: 22rem; color: #f2e9ed; font-size: 1.05rem; }
+#casting-call-design .cc-landing-description { max-width: 22rem; color: #e1d9de; font-size: 1.05rem; }
 #casting-call-design .cc-landing-actions { gap: 1.4rem; }
 #casting-call-design .cc-landing-actions .cc-button { background: var(--cc-green); border-color: var(--cc-green); color: var(--cc-deep); }
 #casting-call-design .cc-section, #casting-call-design .cc-page-intro, #casting-call-design .cc-filter-area { padding-inline: var(--gutter); }
 #casting-call-design .cc-featured { padding-block: clamp(2.8rem,5vw,5rem); }
 #casting-call-design .cc-section-head h2 { font-size: clamp(2.6rem,4.2vw,4.8rem); letter-spacing: -.055em; }
-#casting-call-design .cc-section-head .cc-eyebrow { color: #565e46; letter-spacing: .14em; }
+#casting-call-design .cc-section-head .cc-eyebrow { color: var(--cc-muted); letter-spacing: .14em; }
 #casting-call-design .cc-talent .cc-portrait { border-radius: .65rem; }
 #casting-call-design .cc-talent h3 { font: 500 clamp(1.2rem,1.7vw,1.65rem)/1.2 Georgia,serif; margin: .9rem 0 .25rem; }
 #casting-call-design .cc-talent p { color: var(--cc-muted); font-size: .9rem; }
-#casting-call-design .cc-filters input, #casting-call-design .cc-filters select { border-radius: .5rem; background: white; min-height: 44px; }
+#casting-call-design .cc-filters input, #casting-call-design .cc-filters select { border-radius: .5rem; min-height: 44px; }
 #casting-call-design[data-page=home] .cc-footer>div { flex-wrap: wrap; }
 @media(max-width:600px) {
   #casting-call-design .cc-landing { min-height: 40rem; align-items: flex-end; }
   #casting-call-design .cc-landing-image { inset: 0 0 19%; }
   #casting-call-design .cc-landing-image img { object-position: 77% 10%; }
-  #casting-call-design .cc-landing:before { background: linear-gradient(0deg,#321423 19%,#321423ef 33%,#32142318 65%,transparent 80%); }
   #casting-call-design .cc-landing-content { padding: 2rem var(--gutter); width: 100%; }
   #casting-call-design .cc-landing h1 { font-size: clamp(4rem,14vw,5.3rem); margin: .85rem 0; }
   #casting-call-design .cc-landing-description { max-width: 20rem; }
@@ -144,10 +134,10 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
   #casting-call-design .cc-talent img { transition: transform .32s ease; }
   #casting-call-design .cc-talent:is(:hover,:focus-visible) img { transform: scale(1.035); }
 }
-#casting-call-design[data-page=home] .cc-header.cc-nav-open { background: var(--cc-paper); }
+#casting-call-design[data-page=home] .cc-header.cc-nav-open { background: var(--cc-aub); }
 
 #casting-call-design .cc-casting-carousel {
-  position: absolute; inset: 0 0 0 49%; overflow: hidden; background: #321423;
+  position: absolute; inset: 0 0 0 49%; overflow: hidden; background: #30212b;
   touch-action: pan-y; user-select: none;
 }
 .cc-slide-window, .cc-slide-track, .cc-slide { width: 100%; height: 100%; }
@@ -160,13 +150,13 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
 #casting-call-design .cc-slide:first-child img { object-position: 82% 30%; }
 .cc-slide-controls {
   display: flex; align-items: center; gap: .15rem; position: absolute; bottom: 1.1rem; right: 1.1rem;
-  padding: .15rem; color: white; background: #241521eb; border-radius: 2rem; font-variant-numeric: tabular-nums;
+  padding: .15rem; color: var(--cc-paper); background: var(--cc-deep); border-radius: 2rem; font-variant-numeric: tabular-nums;
 }
 #casting-call-design .cc-slide-controls button {
   width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent;
-  color: white; font-size: 1.7rem; line-height: 1;
+  color: var(--cc-paper); font-size: 1.7rem; line-height: 1;
 }
-#casting-call-design .cc-slide-controls button:hover { background: #53414f; }
+#casting-call-design .cc-slide-controls button:hover { background: var(--cc-aub); }
 #casting-call-design .cc-slide-controls [data-slide=play] { font-size: 1rem; }
 .cc-slide-controls span { font-size: .85rem; }
 #casting-call-design .cc-landing-content { width: 49%; }
