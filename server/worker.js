@@ -13,7 +13,7 @@ function owner(request, env) {
   return Boolean(request.headers.get('oai-authenticated-user-id') && email && env.CASTING_ADMIN_EMAIL &&
     email.toLowerCase() === env.CASTING_ADMIN_EMAIL.toLowerCase());
 }
-const passwordIterations=310000;
+const passwordIterations=100000;
 const passwordSessionSeconds=8*60*60;
 const passwordCookie='casting_admin_session';
 const encoder=new TextEncoder();
@@ -182,7 +182,7 @@ export default {
         if(request.method==='GET')return json({configured:Boolean(passwordRecord),authenticated:admin});
         if(request.method==='POST') {
           try{return await setOrVerifyPassword(request,env);}
-          catch(error){console.error('Admin password setup failed',error?.name||'Error',error?.message||'Unknown error');throw error;}
+          catch(error){console.error('Admin password setup failed',error?.name||'Error');throw error;}
         }
         return json({error:'Method not allowed.'},405);
       }
