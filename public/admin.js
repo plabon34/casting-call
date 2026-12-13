@@ -11,7 +11,7 @@ function status(text) {byId('status').textContent=text;}
 function discard() {return !saving && (!dirty || window.confirm('Discard your unsaved changes?'));}
 byId('logout').onclick=async()=>{
   byId('logout').disabled=true;status('Signing out…');
-  try{const response=await fetch('/api/admin/logout',{method:'POST'});if(!response.ok)throw Error('Could not sign out.');window.location.assign('/admin');}
+  try{await window.castingSupabase.auth.signOut();window.location.assign('./admin-login.html');}
   catch(error){status(error.message);byId('logout').disabled=false;}
 };
 function addRegistrationSections(record) {
@@ -36,7 +36,7 @@ function addRegistrationSections(record) {
       else control.value=record.registration?.[field.key]??'';
       wrap.append(label,control);
       if(field.type==='file' && record.photos?.[field.key]) {
-        const link=document.createElement('a');link.href='/api/admin/photos/'+record.id+'/'+field.key;
+        const link=document.createElement('a');link.href=record.photoUrls?.[field.key]||'#';
         link.textContent='View saved photo · '+record.photos[field.key];link.target='_blank';link.rel='noopener';wrap.append(link);
       }
       group.append(wrap);
@@ -139,7 +139,7 @@ form.onsubmit=async event=>{
       }
       body.append('record',JSON.stringify(record));options={method:'PUT',body};
     } else options={method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(record)};
-    const response=await fetch('/api/admin/'+collection+'/'+encodeURIComponent(selected.id),options);
+    const response=await window.castingApi('/api/admin/'+collection+'/'+encodeURIComponent(selected.id),options);
     const data=await response.json();if(!response.ok)throw Error(data.error||'Save failed.');
     if(selected.isNew){delete selected.isNew;catalog[collection].unshift(selected);}
     if(data.registration)selected.registration=data.registration;
@@ -149,7 +149,7 @@ form.onsubmit=async event=>{
   finally{saving=false;byId('save').disabled=!dirty;for(const control of byId('fields').querySelectorAll('input,textarea,select'))control.disabled=false;}
 };
 (async()=>{
-  try{const response=await fetch('/api/admin');if(!response.ok)throw Error('Could not load the panel. Sign in as the site owner and reload.');
+  try{const response=await window.castingApi('/api/admin');if(response.status===401){window.location.assign('./admin-login.html');return;}if(!response.ok)throw Error('Could not load the panel. Check your admin account and reload.');
     catalog=await response.json();switchCollection(collection);document.querySelector('.desk').hidden=false;
   }catch(error){status(error.message);}
 })();

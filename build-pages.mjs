@@ -5,7 +5,6 @@ const output = 'dist/pages';
 mkdirSync(output, { recursive: true });
 
 for (const entry of readdirSync('public', { withFileTypes: true })) {
-  if (entry.isFile() && /^admin(?:\.|-)/.test(entry.name)) continue;
   cpSync(join('public', entry.name), join(output, entry.name), { recursive: true });
 }
 
@@ -15,7 +14,7 @@ writeFileSync(
   join(output, 'catalog.js'),
   'window.castingCatalog = ' + JSON.stringify({ ...catalog, registrationSections, canManage: true }) + ';\n'
 );
-const adminUrl = 'https://casting-call-dhaka-studio.mashrur-ahme-7404.chatgpt.site/admin';
+const adminUrl = './admin-login.html';
 const indexPath = join(output, 'index.html');
 const index = readFileSync(indexPath, 'utf8')
   .replace(

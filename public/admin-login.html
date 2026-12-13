@@ -1,10 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin sign in · Casting Call</title><link rel="stylesheet" href="/admin.css"></head>
-<body><header><a href="/">CASTING CALL.</a><a href="/">View site</a></header>
+<title>Admin sign in · Casting Call</title><link rel="stylesheet" href="./admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./supabase-client.js"></script><script src="./admin-login.js" defer></script></head>
+<body><header><a href="./">CASTING CALL.</a><a href="./">View site</a></header>
 <main class="login">
 <p class="eyebrow">Casting Call / Admin</p><h1>Sign in to continue.</h1>
-<p>Sign in with the site owner’s ChatGPT account, then enter the admin password to manage talents, magazine stories and casting notices.</p>
-<a class="sign-in" href="/signin-with-chatgpt?return_to=%2Fadmin" target="_top">Sign in with ChatGPT</a>
-<p class="note">If you’re signed in with another account, <a href="/signout-with-chatgpt?return_to=%2Fadmin" target="_top">switch accounts</a> and sign in as the site owner.</p>
+<p>Use the admin account created for this Supabase project.</p>
+<form id="admin-login-form">
+  <label for="email">Admin email</label><input id="email" name="email" type="email" autocomplete="username" required>
+  <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+  <p id="login-status" role="status" aria-live="polite"></p>
+  <button class="sign-in" type="submit">Sign in</button>
+</form>
+<p class="note">Admin accounts are created and approved in the Supabase project.</p>
 </main></body></html>
