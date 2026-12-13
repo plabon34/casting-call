@@ -1,4 +1,0 @@
-project_id = "nrcmbxbykprjndqlqdto"
-
-[functions.casting-api]
-verify_jwt = false

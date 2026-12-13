@@ -4,14 +4,12 @@ A responsive casting directory concept for performers and production teams in Ba
 
 ## Supabase backend
 
-The production backend is the Supabase project `nrcmbxbykprjndqlqdto` in Singapore. It uses PostgreSQL, a private `talent-photos` Storage bucket, and the `casting-api` Edge Function. The browser only receives the project's publishable key; the service role key stays in the Edge Function environment.
+The backend is Supabase project `nrcmbxbykprjndqlqdto` in Singapore. The site uses Supabase Auth, PostgreSQL, and a private `talent-photos` Storage bucket through the Data API. Row Level Security restricts private records and all writes to confirmed emails in `public.admin_allowlist`; the browser only receives the project's publishable key.
 
-The schema and private photo bucket are provisioned in Supabase. The migration is in `supabase/migrations/20261213090000_casting_backend.sql`. The Edge Function source and its catalog/registration data are in `supabase/functions/casting-api/`.
+The database schema and private photo bucket are provisioned. The initial migration is `supabase/migrations/20261213090000_casting_backend.sql`; browser access policies are in `supabase/migrations/20261213100000_browser_admin_rls.sql`.
 
-To deploy the Edge Function from PowerShell, run `.\supabase\deploy-edge.ps1`. It prompts for a Supabase personal access token using hidden input and keeps it in the process environment only for the deployment command. Never commit a token or paste it into chat.
-
-The admin site uses Supabase Auth. The first account has been created and added to `public.admin_allowlist`. An account must be email-confirmed and allowlisted before the API grants admin access. Keep casting registration details and photographs private. The function must be deployed before the Pages login form can reach the backend.
+The first admin account has been created and added to `public.admin_allowlist`. Admin sign-in uses Supabase Auth. Registration details and photographs remain private; public directory edits contain only fields intended for publication.
 
 ## GitHub Pages
 
-To build the site locally, run `node build-pages.mjs`. The generated site is written to `dist/pages`; it loads published casting content from the Supabase Edge Function and falls back to the bundled catalog if that API is unavailable.
+To build the site locally, run `node build-pages.mjs`. The generated site is written to `dist/pages`; it loads public directory edits from Supabase and falls back to the bundled catalog if the Data API is unavailable.

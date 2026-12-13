@@ -1,6 +1,6 @@
 (async function () {
   try {
-    const response = await fetch(window.castingApiUrl('/catalog'), { headers: { apikey: window.CASTING_SUPABASE_KEY } });
+    const response = await window.castingApi('/catalog');
     if (!response.ok) throw new Error('Catalog request failed');
     const catalog = await response.json();
     window.castingCatalog = { ...window.castingCatalog, ...catalog, canManage: true };
