@@ -180,7 +180,10 @@ export default {
         return json({error:'Enter the admin password to continue.'},401);
       if(path==='/api/admin/session') {
         if(request.method==='GET')return json({configured:Boolean(passwordRecord),authenticated:admin});
-        if(request.method==='POST')return await setOrVerifyPassword(request,env);
+        if(request.method==='POST') {
+          try{return await setOrVerifyPassword(request,env);}
+          catch(error){console.error('Admin password setup failed',error?.name||'Error',error?.message||'Unknown error');throw error;}
+        }
         return json({error:'Method not allowed.'},405);
       }
       if(path==='/api/admin/logout') {
