@@ -1,0 +1,423 @@
+[
+  {
+    "title": "Personal",
+    "fields": [
+      {
+        "key": "fullName",
+        "label": "Full legal name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "stageName",
+        "label": "Stage name / credit name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "dob",
+        "label": "Date of birth",
+        "type": "date"
+      },
+      {
+        "key": "birthplace",
+        "label": "Place of birth",
+        "type": "text"
+      },
+      {
+        "key": "nationality",
+        "label": "Nationality",
+        "type": "text"
+      },
+      {
+        "key": "city",
+        "label": "Base city",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "address",
+        "label": "Current address: street, city, country, zip code",
+        "type": "text"
+      },
+      {
+        "key": "nid",
+        "label": "NID (agency verification only)",
+        "type": "text"
+      },
+      {
+        "key": "phone",
+        "label": "Phone number",
+        "type": "tel"
+      },
+      {
+        "key": "email",
+        "label": "Email address",
+        "type": "email",
+        "required": true
+      },
+      {
+        "key": "website",
+        "label": "Website / portfolio",
+        "type": "url"
+      },
+      {
+        "key": "instagram",
+        "label": "Instagram URL",
+        "type": "url"
+      },
+      {
+        "key": "facebook",
+        "label": "Facebook URL",
+        "type": "url"
+      },
+      {
+        "key": "twitter",
+        "label": "Twitter / X URL",
+        "type": "url"
+      },
+      {
+        "key": "tiktok",
+        "label": "TikTok URL",
+        "type": "url"
+      },
+      {
+        "key": "youtube",
+        "label": "YouTube URL",
+        "type": "url"
+      },
+      {
+        "key": "wiki",
+        "label": "Wiki URL",
+        "type": "url"
+      },
+      {
+        "key": "imdb",
+        "label": "IMDb URL",
+        "type": "url"
+      }
+    ]
+  },
+  {
+    "title": "Appearance",
+    "fields": [
+      {
+        "key": "gender",
+        "label": "Gender for casting",
+        "type": "select",
+        "options": [
+          "Female",
+          "Male",
+          "Non-binary",
+          "Self-describe",
+          "Prefer not to say"
+        ]
+      },
+      {
+        "key": "playingAge",
+        "label": "Playing age range",
+        "type": "text"
+      },
+      {
+        "key": "height",
+        "label": "Height (cm)",
+        "type": "number"
+      },
+      {
+        "key": "weight",
+        "label": "Weight (kg)",
+        "type": "number"
+      },
+      {
+        "key": "hair",
+        "label": "Hair colour",
+        "type": "text"
+      },
+      {
+        "key": "eyes",
+        "label": "Eye colour",
+        "type": "text"
+      },
+      {
+        "key": "skin",
+        "label": "Skin tone",
+        "type": "text"
+      },
+      {
+        "key": "body",
+        "label": "Body type",
+        "type": "text"
+      },
+      {
+        "key": "tattoos",
+        "label": "Tattoos: locations, designs, visible / concealed",
+        "type": "text"
+      },
+      {
+        "key": "piercings",
+        "label": "Piercings: locations",
+        "type": "text"
+      },
+      {
+        "key": "features",
+        "label": "Distinctive features: scars, birthmarks, etc.",
+        "type": "text"
+      },
+      {
+        "key": "blood",
+        "label": "Blood group (agency-only)",
+        "type": "select",
+        "options": [
+          "A+",
+          "A−",
+          "B+",
+          "B−",
+          "AB+",
+          "AB−",
+          "O+",
+          "O−",
+          "Unknown"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Experience",
+    "fields": [
+      {
+        "key": "years",
+        "label": "Years active",
+        "type": "number"
+      },
+      {
+        "key": "repType",
+        "label": "Representation type",
+        "type": "select",
+        "options": [
+          "Agent",
+          "Manager",
+          "Both",
+          "None"
+        ]
+      },
+      {
+        "key": "agentName",
+        "label": "Agent / manager name",
+        "type": "text"
+      },
+      {
+        "key": "agency",
+        "label": "Agency name",
+        "type": "text"
+      },
+      {
+        "key": "agentPhone",
+        "label": "Agent / manager phone (private)",
+        "type": "tel"
+      },
+      {
+        "key": "agentEmail",
+        "label": "Agent / manager email (private)",
+        "type": "email"
+      },
+      {
+        "key": "training",
+        "label": "Acting training: schools, programs and teachers",
+        "type": "textarea"
+      },
+      {
+        "key": "languages",
+        "label": "Languages spoken and proficiency: native, fluent, conversational",
+        "type": "textarea"
+      },
+      {
+        "key": "accents",
+        "label": "Accents and dialects",
+        "type": "textarea"
+      },
+      {
+        "key": "skills",
+        "label": "Special skills: dance, singing, sport, stage combat, etc.",
+        "type": "textarea"
+      },
+      {
+        "key": "filmCredits",
+        "label": "Film / TV credits: title, role, director, company and year",
+        "type": "textarea"
+      },
+      {
+        "key": "theatreCredits",
+        "label": "Theatre credits",
+        "type": "textarea"
+      },
+      {
+        "key": "adCredits",
+        "label": "Commercial credits",
+        "type": "textarea"
+      },
+      {
+        "key": "awards",
+        "label": "Awards and nominations",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "title": "Preferences",
+    "fields": [
+      {
+        "key": "genres",
+        "label": "Preferred acting genres",
+        "type": "text"
+      },
+      {
+        "key": "availability",
+        "label": "Availability / schedule constraints",
+        "type": "text"
+      },
+      {
+        "key": "travel",
+        "label": "Willingness to travel",
+        "type": "select",
+        "options": [
+          "Domestic",
+          "International",
+          "Both",
+          "No"
+        ]
+      },
+      {
+        "key": "relocate",
+        "label": "Relocate for projects",
+        "type": "select",
+        "options": [
+          "Yes",
+          "No",
+          "Project dependent"
+        ]
+      },
+      {
+        "key": "stunts",
+        "label": "Perform stunts",
+        "type": "select",
+        "options": [
+          "Yes",
+          "No",
+          "Discuss with agency"
+        ]
+      },
+      {
+        "key": "stuntNotes",
+        "label": "Stunt experience / restrictions",
+        "type": "text"
+      },
+      {
+        "key": "sceneBoundaries",
+        "label": "Comfort with bold scenes: preferences and restrictions (agency-only)",
+        "type": "textarea"
+      },
+      {
+        "key": "interviews",
+        "label": "Comfortable with promotional interviews",
+        "type": "select",
+        "options": [
+          "Yes",
+          "No",
+          "Case by case"
+        ]
+      },
+      {
+        "key": "promotion",
+        "label": "Allow promotional use of images / videos",
+        "type": "select",
+        "options": [
+          "Yes",
+          "No",
+          "Project-specific consent only"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Media",
+    "fields": [
+      {
+        "key": "headshot1",
+        "label": "Headshot 1",
+        "type": "file"
+      },
+      {
+        "key": "headshot2",
+        "label": "Headshot 2",
+        "type": "file"
+      },
+      {
+        "key": "headshot3",
+        "label": "Headshot 3",
+        "type": "file"
+      },
+      {
+        "key": "fullBody",
+        "label": "Full-body photograph",
+        "type": "file"
+      },
+      {
+        "key": "additionalPhoto",
+        "label": "Additional portrait",
+        "type": "file"
+      },
+      {
+        "key": "showreel",
+        "label": "Showreel / performance URL",
+        "type": "url"
+      },
+      {
+        "key": "videoClip",
+        "label": "Additional video clip URL",
+        "type": "url"
+      },
+      {
+        "key": "notes",
+        "label": "Additional professional information / notes",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "title": "Review",
+    "fields": [
+      {
+        "key": "emergencyName",
+        "label": "Emergency contact name",
+        "type": "text"
+      },
+      {
+        "key": "emergencyRelation",
+        "label": "Relationship",
+        "type": "text"
+      },
+      {
+        "key": "emergencyPhone",
+        "label": "Emergency contact phone",
+        "type": "tel"
+      },
+      {
+        "key": "emergencyEmail",
+        "label": "Emergency contact email",
+        "type": "email"
+      },
+      {
+        "key": "accuracy",
+        "label": "I confirm that the details and media are accurate and that I have permission to share them.",
+        "type": "checkbox",
+        "required": true
+      },
+      {
+        "key": "visibility",
+        "label": "I agree to agency verification and the profile visibility described above.",
+        "type": "checkbox",
+        "required": true
+      }
+    ]
+  }
+]

@@ -14,7 +14,7 @@ function include(directory) {
 }
 include('public');
 mkdirSync('dist/server',{recursive:true});
-const source = readFileSync('server/worker.js','utf8');
+const source = 'const registrationSections='+readFileSync('server/registration.json','utf8')+';\n'+readFileSync('server/registration.js','utf8')+'\n'+readFileSync('server/worker.js','utf8');
 writeFileSync('dist/server/index.js', 'const assets = '+JSON.stringify(files)+';\nconst base = '+readFileSync('server/catalog.json','utf8')+';\n'+source);
 mkdirSync('dist/.openai',{recursive:true});
 writeFileSync('dist/.openai/hosting.json',readFileSync('.openai/hosting.json'));

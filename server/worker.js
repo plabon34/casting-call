@@ -20,15 +20,25 @@ async function catalog(db) {
     const list = data[row.collection];
     let item = list.find(item => item.id === row.item_id);
     if (!item) { item={id:row.item_id}; list.unshift(item); }
-    Object.assign(item,JSON.parse(row.fields),{revision:row.revision});
+    const fields=JSON.parse(row.fields);
+    delete fields.writeToken;
+    Object.assign(item,fields,{revision:row.revision});
   }
   return data;
 }
 async function save(request, env, collection, id) {
   if (request.headers.get('Origin') !== new URL(request.url).origin) return json({error:'Invalid origin.'},403);
-  if (!request.headers.get('Content-Type')?.startsWith('application/json')) return json({error:'Expected JSON.'},415);
-  const text = await request.text();
-  if (text.length > 16000) return json({error:'Entry too long.'},413);
+  const multipart=collection==='talents' && request.headers.get('Content-Type')?.startsWith('multipart/form-data');
+  if (!multipart && !request.headers.get('Content-Type')?.startsWith('application/json')) return json({error:'Expected form data or JSON.'},415);
+  if(Number(request.headers.get('Content-Length'))>8000000)return json({error:'Upload too large.'},413);
+  const uploads=[];
+  let text;
+  if(multipart) {
+    const data=await request.formData();
+    text=data.get('record');
+    for(const [key,file] of data) if(key!=='record')uploads.push([key,file]);
+  } else text=await request.text();
+  if (typeof text!=='string' || text.length > 160000) return json({error:'Entry too long.'},413);
   let input;
   try { input=JSON.parse(text); } catch { return json({error:'Invalid entry.'},400); }
   if (!input || !Number.isSafeInteger(input.revision) || input.revision < 0 || !input.fields) return json({error:'Invalid revision or fields.'},400);
@@ -62,10 +72,15 @@ async function save(request, env, collection, id) {
     fields.month=months[date.getUTCMonth()]+' '+date.getUTCFullYear();
     fields.open=fields.status==='Open';
   }
+  const newTalent=manualTalent && input.revision===0;
+  if(newTalent && !input.registration)return json({error:'Complete the registration form.'},400);
+  if(collection==='talents' && input.registration)fields.writeToken=crypto.randomUUID();
   const payload=JSON.stringify(fields);
-  const result = input.revision === 0
-    ? await env.DB.prepare('INSERT INTO content_edits(collection,item_id,fields,revision) VALUES(?,?,?,1) ON CONFLICT DO NOTHING').bind(collection,id,payload).run()
-    : await env.DB.prepare('UPDATE content_edits SET fields=?,revision=revision+1 WHERE collection=? AND item_id=? AND revision=?').bind(payload,collection,id,input.revision).run();
+  const edit = input.revision === 0
+    ? env.DB.prepare('INSERT INTO content_edits(collection,item_id,fields,revision) VALUES(?,?,?,1) ON CONFLICT DO NOTHING').bind(collection,id,payload)
+    : env.DB.prepare('UPDATE content_edits SET fields=?,revision=revision+1 WHERE collection=? AND item_id=? AND revision=?').bind(payload,collection,id,input.revision);
+  if(fields.writeToken)return saveTalentRegistration(env.DB,id,input,fields,edit,uploads,newTalent);
+  const result=await edit.run();
   if (!result.meta.changes) return json({error:'This record changed in another session. Reload the panel before saving.'},409);
   return json({revision:input.revision+1});
 }
@@ -76,7 +91,17 @@ export default {
     const protectedRoute=path==='/admin' || path==='/admin/' || path.startsWith('/api/admin');
     if (protectedRoute && !admin) return new Response('Owner sign-in required.',{status:403,headers:{'Cache-Control':'private, no-store'}});
     try {
-      if (path==='/api/admin' && request.method==='GET') return json(await catalog(env.DB));
+      if (path==='/api/admin' && request.method==='GET') {
+        const data=await catalog(env.DB);
+        await attachPrivateDetails(env.DB,data);
+        return json({...data,registrationSections});
+      }
+      const photoRoute=path.match(/^\/api\/admin\/photos\/([a-z0-9-]+)\/([A-Za-z0-9]+)$/);
+      if(photoRoute && photoSlots.has(photoRoute[2]) && request.method==='GET') {
+        const row=await env.DB.prepare('SELECT mime,image FROM talent_photos WHERE talent_id=? AND slot=?').bind(photoRoute[1],photoRoute[2]).first();
+        if(!row)return json({error:'Photo not found.'},404);
+        return new Response(new Uint8Array(row.image),{headers:{'Content-Type':row.mime,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+      }
       if (path.startsWith('/api/admin/')) {
         const [, , , collection, id, ...extra]=path.split('/');
         if (request.method!=='PUT' || !collections.includes(collection) || !id || extra.length) return json({error:'Unknown operation.'},404);
@@ -84,7 +109,7 @@ export default {
       }
       if (!['GET','HEAD'].includes(request.method)) return json({error:'Method not allowed.'},405);
       if (path==='/catalog.js') {
-        const content={...await catalog(env.DB),canManage:admin};
+        const content={...await catalog(env.DB),registrationSections,canManage:admin};
         return new Response('window.castingCatalog = '+JSON.stringify(content)+';',{headers:{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
       }
       if (path==='/admin.html') return new Response(null,{status:404});

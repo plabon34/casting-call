@@ -9,6 +9,50 @@ let catalog, collection='talents', selected, dirty=false, saving=false;
 const form=document.querySelector('form');
 function status(text) {byId('status').textContent=text;}
 function discard() {return !saving && (!dirty || window.confirm('Discard your unsaved changes?'));}
+function addRegistrationSections(record) {
+  const host=byId('fields');
+  for(const section of catalog.registrationSections) {
+    const group=document.createElement('fieldset'),legend=document.createElement('legend');
+    legend.textContent=section.title;group.append(legend);
+    for(const field of section.fields) {
+      if(field.key==='stageName' || field.key==='city') {
+        const wrap=byId(field.key==='stageName'?'field-name':'field-city').parentElement;
+        wrap.querySelector('label').textContent=field.label+' *';group.append(wrap);continue;
+      }
+      const wrap=document.createElement('div'),label=document.createElement('label');
+      const control=document.createElement(['select','textarea'].includes(field.type)?field.type:'input');
+      control.name=field.key;control.id='reg-'+field.key;label.htmlFor=control.id;
+      control.required=Boolean(field.required && (record.isNew || (record.registration?.accuracy && record.registration?.visibility)));
+      label.textContent=field.label+(control.required?' *':'');
+      if(control.tagName==='INPUT') control.type=field.type;
+      if(field.type==='select') {control.add(new Option('Select',''));for(const value of field.options)control.add(new Option(value,value));}
+      if(field.type==='file')control.accept='image/jpeg,image/png,image/webp';
+      else if(field.type==='checkbox')control.checked=record.registration?.[field.key]===true;
+      else control.value=record.registration?.[field.key]??'';
+      wrap.append(label,control);
+      if(field.type==='file' && record.photos?.[field.key]) {
+        const link=document.createElement('a');link.href='/api/admin/photos/'+record.id+'/'+field.key;
+        link.textContent='View saved photo · '+record.photos[field.key];link.target='_blank';link.rel='noopener';wrap.append(link);
+      }
+      group.append(wrap);
+    }
+    host.append(group);
+  }
+}
+
+async function uploadPhoto(file) {
+  if(file.size<=1500000)return file;
+  const image=await createImageBitmap(file);
+  try {
+    const scale=Math.min(1,1500/Math.max(image.width,image.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.82));
+    if(!blob || blob.size>1500000)throw Error('Please choose a smaller photograph.');
+    return new File([blob],file.name.replace(/\.[^.]+$/,'')+'.webp',{type:blob.type});
+  } finally {image.close();}
+}
 function renderList() {
   const query=byId('search').value.trim().toLowerCase();
   const list=byId('list');
@@ -49,6 +93,7 @@ function edit(record) {
     }
     control.value=value;wrap.append(label,control);byId('fields').append(wrap);
   }
+  if(collection==='talents')addRegistrationSections(record);
   byId('save').textContent=record.isNew?(collection==='talents'?'Publish talent':'Publish notice'):'Save changes';
   byId('save').disabled=true;renderList();status('');
 }
@@ -75,11 +120,25 @@ form.onsubmit=async event=>{
   for(const control of byId('fields').querySelectorAll('input,textarea,select'))control.disabled=true;
   status('Saving…');
   try {
-    const response=await fetch('/api/admin/'+collection+'/'+encodeURIComponent(selected.id),{
-      method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:values,revision:selected.revision||0})
-    });
+    const record={fields:values,revision:selected.revision||0};
+    let options;
+    if(collection==='talents') {
+      const body=new FormData();record.registration={};
+      for(const field of catalog.registrationSections.flatMap(s=>s.fields)) {
+        if(['stageName','city'].includes(field.key))continue;
+        if(field.type==='file') {
+          const file=values[field.key];
+          if(file?.size)body.append(field.key,await uploadPhoto(file));
+        } else record.registration[field.key]=field.type==='checkbox'?values[field.key]==='on':values[field.key];
+        delete values[field.key];
+      }
+      body.append('record',JSON.stringify(record));options={method:'PUT',body};
+    } else options={method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(record)};
+    const response=await fetch('/api/admin/'+collection+'/'+encodeURIComponent(selected.id),options);
     const data=await response.json();if(!response.ok)throw Error(data.error||'Save failed.');
     if(selected.isNew){delete selected.isNew;catalog[collection].unshift(selected);}
+    if(data.registration)selected.registration=data.registration;
+    if(data.photos)selected.photos={...selected.photos,...data.photos};
     Object.assign(selected,values,{revision:data.revision});edit(selected);status('Saved to the site.');
   } catch(error){status(error.message);}
   finally{saving=false;byId('save').disabled=!dirty;for(const control of byId('fields').querySelectorAll('input,textarea,select'))control.disabled=false;}
