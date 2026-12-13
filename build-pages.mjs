@@ -13,6 +13,15 @@ const catalog = JSON.parse(readFileSync('server/catalog.json', 'utf8'));
 const registrationSections = JSON.parse(readFileSync('server/registration.json', 'utf8'));
 writeFileSync(
   join(output, 'catalog.js'),
-  'window.castingCatalog = ' + JSON.stringify({ ...catalog, registrationSections, canManage: false }) + ';\n'
+  'window.castingCatalog = ' + JSON.stringify({ ...catalog, registrationSections, canManage: true }) + ';\n'
 );
+const adminUrl = 'https://casting-call-dhaka-studio.mashrur-ahme-7404.chatgpt.site/admin';
+const indexPath = join(output, 'index.html');
+const index = readFileSync(indexPath, 'utf8')
+  .replace(
+    '<div class="cc-header-actions">',
+    `<div class="cc-header-actions"><a class="cc-button cc-small" href="${adminUrl}">Admin</a>`
+  )
+  .replace('href="/admin">Admin panel</a>', `href="${adminUrl}">Admin panel</a>`);
+writeFileSync(indexPath, index);
 writeFileSync(join(output, '.nojekyll'), '');
