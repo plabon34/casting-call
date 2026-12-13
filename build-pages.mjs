@@ -20,8 +20,8 @@ const indexPath = join(output, 'index.html');
 const index = readFileSync(indexPath, 'utf8')
   .replace(
     '<div class="cc-header-actions">',
-    `<div class="cc-header-actions"><a class="cc-button cc-small" href="${adminUrl}">Admin</a>`
+    `<div class="cc-header-actions"><a class="cc-button cc-small" href="${adminUrl}">Admin login</a>`
   )
-  .replace('href="/admin">Admin panel</a>', `href="${adminUrl}">Admin panel</a>`);
+  .replace('href="/admin">Admin panel</a>', `href="${adminUrl}">Admin login</a>`);
 writeFileSync(indexPath, index);
 writeFileSync(join(output, '.nojekyll'), '');
