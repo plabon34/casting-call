@@ -152,6 +152,9 @@
       }
       const admin = await currentAdmin();
       if (!admin) return result({ error: 'Sign in with an authorized casting admin account.' }, 401);
+      if (path === '/api/admin/verify' && (!options.method || options.method === 'GET')) {
+        return result({ authorized: true });
+      }
       if (path === '/api/admin' && (!options.method || options.method === 'GET')) return result(await readCatalog(admin));
       const match = path.match(/^\/api\/admin\/(talents|stories|notices)\/([a-z0-9-]+)$/);
       if (match && options.method === 'PUT') return await saveRecord(match[1], match[2], options);

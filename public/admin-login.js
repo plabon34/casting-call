@@ -10,10 +10,10 @@
         email: form.elements.email.value.trim(), password: form.elements.password.value
       });
       if (error) throw error;
-      const response = await window.castingApi('/api/admin');
+      const response = await window.castingApi('/api/admin/verify');
       if (!response.ok) {
-        await window.castingSupabase.auth.signOut();
         const data = await response.json();
+        if (response.status === 401) await window.castingSupabase.auth.signOut();
         throw new Error(data.error || 'This account is not authorized for the admin panel.');
       }
       window.location.assign('./admin.html');
