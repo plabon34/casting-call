@@ -89,7 +89,7 @@ export default {
     const path=new URL(request.url).pathname;
     const admin=owner(request,env);
     const protectedRoute=path==='/admin' || path==='/admin/' || path.startsWith('/api/admin');
-    if (protectedRoute && !admin) return new Response('Owner sign-in required.',{status:403,headers:{'Cache-Control':'private, no-store'}});
+    if (path.startsWith('/api/admin') && !admin) return new Response('Sign in as the site owner.',{status:403,headers:{'Cache-Control':'private, no-store'}});
     try {
       if (path==='/api/admin' && request.method==='GET') {
         const data=await catalog(env.DB);
@@ -113,7 +113,7 @@ export default {
         return new Response('window.castingCatalog = '+JSON.stringify(content)+';',{headers:{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
       }
       if (path==='/admin.html') return new Response(null,{status:404});
-      const key=path==='/'?'/index.html':protectedRoute?'/admin.html':path;
+      const key=path==='/'?'/index.html':path==='/admin' || path==='/admin/' ? admin?'/admin.html':'/admin-login.html':path;
       if (!Object.hasOwn(assets,key)) return new Response('Not found',{status:404});
       const [type,encoded]=assets[key];
       const bytes=request.method==='HEAD'?null:Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
