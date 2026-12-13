@@ -70,7 +70,7 @@ async function setOrVerifyPassword(request,env) {
   if(typeof password!=='string'||password.length>128)return json({error:'Enter a valid password.'},400);
   let record=await adminPasswordRecord(env.DB);
   if(!record) {
-    if(password.length<14||password.trim().length<14)return json({error:'Choose a unique password with at least 14 characters.'},400);
+    if(password.length<6||password.trim().length<6)return json({error:'Choose a password with at least 6 characters.'},400);
     if(input.confirmation!==password)return json({error:'The passwords do not match.'},400);
     const salt=crypto.getRandomValues(new Uint8Array(16));
     const hash=await passwordHash(password,salt);

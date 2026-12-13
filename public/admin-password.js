@@ -23,7 +23,7 @@ form.addEventListener('submit',async event=>{
   const password=byId('password').value;
   const confirmation=byId('confirmation').value;
   if(setup&&password!==confirmation){status('The passwords do not match.');byId('confirmation').focus();return;}
-  if(setup&&(password.length<14||password.trim().length<14)){status('Choose a unique password with at least 14 characters.');byId('password').focus();return;}
+  if(setup&&(password.length<6||password.trim().length<6)){status('Choose a password with at least 6 characters.');byId('password').focus();return;}
   busy=true;const button=byId('password-submit');button.disabled=true;status(setup?'Setting password…':'Signing in…');
   try {
     const response=await fetch('/api/admin/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password,confirmation})});
