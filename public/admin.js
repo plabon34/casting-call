@@ -9,6 +9,11 @@ let catalog, collection='talents', selected, dirty=false, saving=false;
 const form=document.querySelector('form');
 function status(text) {byId('status').textContent=text;}
 function discard() {return !saving && (!dirty || window.confirm('Discard your unsaved changes?'));}
+byId('logout').onclick=async()=>{
+  byId('logout').disabled=true;status('Signing out…');
+  try{const response=await fetch('/api/admin/logout',{method:'POST'});if(!response.ok)throw Error('Could not sign out.');window.location.assign('/admin');}
+  catch(error){status(error.message);byId('logout').disabled=false;}
+};
 function addRegistrationSections(record) {
   const host=byId('fields');
   for(const section of catalog.registrationSections) {

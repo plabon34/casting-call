@@ -5,13 +5,96 @@ const allowed = {
   notices: { title: 160, type: ['Casting call','Workshop'], detail: 300, body: 3000, deadline: 10, status: ['Open','Closed'] }
 };
 const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-function json(value,status=200) {
-  return Response.json(value,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+function json(value,status=200,extraHeaders={}) {
+  return Response.json(value,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff',...extraHeaders}});
 }
 function owner(request, env) {
   const email = request.headers.get('oai-authenticated-user-email');
   return Boolean(request.headers.get('oai-authenticated-user-id') && email && env.CASTING_ADMIN_EMAIL &&
     email.toLowerCase() === env.CASTING_ADMIN_EMAIL.toLowerCase());
+}
+const passwordIterations=310000;
+const passwordSessionSeconds=8*60*60;
+const passwordCookie='casting_admin_session';
+const encoder=new TextEncoder();
+function encode64url(bytes) {
+  let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decode64url(value) {
+  if(typeof value!=='string'||!/^[-_A-Za-z0-9]+$/.test(value))return null;
+  try {const binary=atob(value.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-value.length%4)%4));return Uint8Array.from(binary,c=>c.charCodeAt(0));}
+  catch{return null;}
+}
+function equalBytes(a,b) {
+  if(!(a instanceof Uint8Array)||!(b instanceof Uint8Array)||a.length!==b.length)return false;
+  let difference=0;for(let i=0;i<a.length;i++)difference|=a[i]^b[i];
+  return difference===0;
+}
+async function passwordHash(password,salt) {
+  const material=await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:passwordIterations,hash:'SHA-256'},material,256));
+}
+async function adminPasswordRecord(db) {
+  return db.prepare('SELECT salt,password_hash,failed_attempts,locked_until FROM admin_password WHERE id=1').first();
+}
+async function signPasswordSession(hash,expiration) {
+  const key=await crypto.subtle.importKey('raw',hash,{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  return encode64url(new Uint8Array(await crypto.subtle.sign('HMAC',key,encoder.encode('casting-admin-session:v1:'+expiration))));
+}
+async function hasPasswordSession(request,record) {
+  if(!record)return false;
+  const cookie=request.headers.get('Cookie')?.split(';').map(part=>part.trim()).find(part=>part.startsWith(passwordCookie+'='));
+  const token=cookie?.slice(passwordCookie.length+1)||'';
+  const [expirationText,signature,...extra]=token.split('.');
+  const expiration=Number(expirationText),now=Math.floor(Date.now()/1000),hash=decode64url(record.password_hash),sig=decode64url(signature);
+  if(extra.length||!Number.isSafeInteger(expiration)||expiration<=now||expiration>now+passwordSessionSeconds||!hash||!sig)return false;
+  const key=await crypto.subtle.importKey('raw',hash,{name:'HMAC',hash:'SHA-256'},false,['verify']);
+  return crypto.subtle.verify('HMAC',key,sig,encoder.encode('casting-admin-session:v1:'+expiration));
+}
+async function establishPasswordSession(record) {
+  const expiration=Math.floor(Date.now()/1000)+passwordSessionSeconds;
+  const signature=await signPasswordSession(decode64url(record.password_hash),expiration);
+  return `${passwordCookie}=${expiration}.${signature}; Path=/; Max-Age=${passwordSessionSeconds}; Secure; HttpOnly; SameSite=Strict`;
+}
+function clearPasswordSession() {
+  return `${passwordCookie}=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Strict`;
+}
+async function setOrVerifyPassword(request,env) {
+  if(request.headers.get('Origin')!==new URL(request.url).origin)return json({error:'Invalid origin.'},403);
+  if(!request.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'Expected JSON.'},415);
+  if(Number(request.headers.get('Content-Length'))>2048)return json({error:'Password request too large.'},413);
+  let input,text;
+  try{text=await request.text();if(text.length>2048)return json({error:'Password request too large.'},413);input=JSON.parse(text);}catch{return json({error:'Invalid request.'},400);}
+  const password=input?.password;
+  if(typeof password!=='string'||password.length>128)return json({error:'Enter a valid password.'},400);
+  let record=await adminPasswordRecord(env.DB);
+  if(!record) {
+    if(password.length<14||password.trim().length<14)return json({error:'Choose a unique password with at least 14 characters.'},400);
+    if(input.confirmation!==password)return json({error:'The passwords do not match.'},400);
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    const hash=await passwordHash(password,salt);
+    const result=await env.DB.prepare('INSERT INTO admin_password(id,salt,password_hash,failed_attempts,locked_until) VALUES(1,?,?,0,0) ON CONFLICT(id) DO NOTHING').bind(encode64url(salt),encode64url(hash)).run();
+    if(!result.meta.changes)return json({error:'The admin password was just set. Reload the page to sign in.'},409);
+    record={password_hash:encode64url(hash)};
+    return json({ok:true,configured:true},200,{'Set-Cookie':await establishPasswordSession(record)});
+  }
+  const now=Math.floor(Date.now()/1000);
+  if(Number(record.locked_until)>now)return json({error:'Too many attempts. Try again in 15 minutes.'},429);
+  if(Number(record.locked_until)>0||Number(record.failed_attempts)>=5) {
+    await env.DB.prepare('UPDATE admin_password SET failed_attempts=0,locked_until=0 WHERE id=1').run();
+    record={...record,failed_attempts:0,locked_until:0};
+  }
+  const salt=decode64url(record.salt),expected=decode64url(record.password_hash);
+  const actual=salt&&expected?await passwordHash(password,salt):null;
+  const valid=equalBytes(actual,expected);
+  if(!valid) {
+    const lockUntil=Number(record.failed_attempts)>=4?now+900:0;
+    await env.DB.prepare('UPDATE admin_password SET failed_attempts=failed_attempts+1,locked_until=CASE WHEN failed_attempts+1>=5 THEN ? ELSE locked_until END WHERE id=1').bind(lockUntil).run();
+    return json({error:lockUntil?'Too many attempts. Try again in 15 minutes.':'Incorrect password.'},401);
+  }
+  await env.DB.prepare('UPDATE admin_password SET failed_attempts=0,locked_until=0 WHERE id=1').run();
+  return json({ok:true,configured:true},200,{'Set-Cookie':await establishPasswordSession(record)});
 }
 async function catalog(db) {
   const data = structuredClone(base);
@@ -87,10 +170,24 @@ async function save(request, env, collection, id) {
 export default {
   async fetch(request,env) {
     const path=new URL(request.url).pathname;
-    const admin=owner(request,env);
-    const protectedRoute=path==='/admin' || path==='/admin/' || path.startsWith('/api/admin');
-    if (path.startsWith('/api/admin') && !admin) return new Response('Sign in as the site owner.',{status:403,headers:{'Cache-Control':'private, no-store'}});
+    const siteOwner=owner(request,env);
     try {
+      const needsAdminState=path==='/admin' || path==='/admin/' || path==='/catalog.js' || path.startsWith('/api/admin');
+      const passwordRecord=siteOwner&&needsAdminState?await adminPasswordRecord(env.DB):null;
+      const admin=Boolean(siteOwner&&passwordRecord&&await hasPasswordSession(request,passwordRecord));
+      if(path.startsWith('/api/admin')&&!siteOwner)return json({error:'Sign in as the site owner.'},403);
+      if(path.startsWith('/api/admin')&&path!=='/api/admin/session'&&path!=='/api/admin/logout'&&!admin)
+        return json({error:'Enter the admin password to continue.'},401);
+      if(path==='/api/admin/session') {
+        if(request.method==='GET')return json({configured:Boolean(passwordRecord),authenticated:admin});
+        if(request.method==='POST')return await setOrVerifyPassword(request,env);
+        return json({error:'Method not allowed.'},405);
+      }
+      if(path==='/api/admin/logout') {
+        if(request.method!=='POST')return json({error:'Method not allowed.'},405);
+        if(request.headers.get('Origin')!==new URL(request.url).origin)return json({error:'Invalid origin.'},403);
+        return json({ok:true},200,{'Set-Cookie':clearPasswordSession()});
+      }
       if (path==='/api/admin' && request.method==='GET') {
         const data=await catalog(env.DB);
         await attachPrivateDetails(env.DB,data);
@@ -113,7 +210,8 @@ export default {
         return new Response('window.castingCatalog = '+JSON.stringify(content)+';',{headers:{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
       }
       if (path==='/admin.html') return new Response(null,{status:404});
-      const key=path==='/'?'/index.html':path==='/admin' || path==='/admin/' ? admin?'/admin.html':'/admin-login.html':path;
+      const adminPath=path==='/admin'||path==='/admin/';
+      const key=path==='/'?'/index.html':adminPath?(!siteOwner?'/admin-login.html':admin?'/admin.html':'/admin-password.html'):path;
       if (!Object.hasOwn(assets,key)) return new Response('Not found',{status:404});
       const [type,encoded]=assets[key];
       const bytes=request.method==='HEAD'?null:Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
