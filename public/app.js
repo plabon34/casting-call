@@ -47,11 +47,6 @@ function home() {
         <button class="cc-text-button" data-page="contact">Enquire about a project</button>
       </div>
     </div>
-  </section>
-  <section class="cc-featured cc-section" aria-labelledby="featured-title">
-    <div class="cc-section-head"><div><p class="cc-eyebrow">Talent directory</p><h2 id="featured-title">On the roster.</h2></div>
-    <button class="cc-text-button" data-page="talents">View all talent</button></div>
-    <div class="cc-grid">${talents.slice(0, 4).map(talentCard).join('')}</div>
   </section>`;
 }
 
