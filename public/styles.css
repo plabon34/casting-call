@@ -230,7 +230,7 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
 }
 .cc-slide-window { mask-image: linear-gradient(90deg, transparent 22%, #000 67%); }
 #casting-call-design .cc-slide img { width: 79%; margin-left: auto; }
-.cc-slide-controls { left: var(--studio-edge); right: auto; bottom: 1rem; }
+.cc-slide-controls { left: var(--studio-edge); right: auto; bottom: 1rem; z-index: 2; }
 #casting-call-design .cc-featured { padding: clamp(2.8rem,5vw,5rem) var(--studio-edge); }
 #casting-call-design .cc-section-head { border-bottom: 1px solid var(--cc-line); padding-bottom: 1.1rem; margin-bottom: 1.4rem; }
 #casting-call-design .cc-section-head h2, #casting-call-design .cc-page-intro h1 {
