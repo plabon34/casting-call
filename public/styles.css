@@ -304,3 +304,12 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
   #casting-call-design .cc-director-note img { width: 60px; height: 72px; }
   #casting-call-design .cc-director-note .cc-text-button { font-size: 22px; }
 }
+
+/* Explicit widths make the larger director card visibly larger. */
+#casting-call-design .cc-director-note { width: 390px; }
+@media(max-width:850px) {
+  #casting-call-design .cc-director-note { width: min(350px, calc(100vw - 2 * var(--studio-edge))); }
+}
+@media(max-width:600px) {
+  #casting-call-design .cc-director-note { width: min(320px, calc(100vw - 2 * var(--studio-edge))); }
+}
