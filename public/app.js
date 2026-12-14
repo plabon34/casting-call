@@ -4,6 +4,7 @@ const root=document.getElementById('casting-call-design'),main=root.querySelecto
 const { photoIds, talents, stories, notices, canManage } = window.castingCatalog;
 const images = photoIds.map(id => `assets/pexels-${id}.webp`);
 const carouselImages = images.slice(31);
+let carouselIndex = 0, carouselTimer = null, carouselPaused = false;
 root.querySelector("[data-admin-link]").hidden = !canManage;
 const regSteps=['Personal','Appearance','Experience','Preferences','Media','Review'];
 let state={page:'home',member:false,talentId:'aisha',filters:{q:'',gender:'All',age:'All',city:'All',lang:'All',skill:'All',letter:'All'},magazine:'All',notice:'All',regStep:0};let formData={};let lastFocus=null;
@@ -23,6 +24,29 @@ root.addEventListener('error', event=>{
 },true);
 function talentCard(t){return `<button class="cc-talent" data-talent="${t.id}" aria-label="View ${esc(t.name)}"><div class="cc-portrait">${talentPortrait(t)}</div><h3>${esc(t.name)}</h3><p>${esc(t.kind)} · ${esc(t.city)}</p></button>`;}
 function storyCard(s){return `<button class="cc-story" data-story="${s.id}"><div class="cc-story-art ${s.art===-1?'cc-type-art':''}">${s.art===-1?'Be seen.<br>Be yourself.':imageTag(s.art,'Editorial placeholder')}${s.type==='Videos'?'<span class="cc-play" aria-hidden="true">▷</span>':''}</div><p>${s.type==='Videos'?'FILM':'JOURNAL'} · ${esc(s.time)}</p><h3>${esc(s.title)}</h3></button>`;}
+function updateCarousel(){
+  const track=root.querySelector('.cc-slide-track');
+  if(!track||!carouselImages.length)return;
+  carouselIndex=(carouselIndex+carouselImages.length)%carouselImages.length;
+  track.style.transform=`translateX(-${carouselIndex*100}%)`;
+  track.querySelectorAll('.cc-slide').forEach((slide,i)=>slide.setAttribute('aria-hidden',String(i!==carouselIndex)));
+  const position=root.querySelector('[data-position]');
+  if(position)position.textContent=`${carouselIndex+1} / ${carouselImages.length}`;
+  const play=root.querySelector('[data-slide="play"]');
+  if(play){play.setAttribute('aria-label',carouselPaused?'Play slideshow':'Pause slideshow');play.textContent=carouselPaused?'▶':'Ⅱ';}
+}
+function startCarousel(){
+  if(carouselTimer||carouselPaused||carouselImages.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  carouselTimer=setInterval(()=>{carouselIndex++;updateCarousel();},5000);
+}
+function syncCarousel(){
+  if(state.page!=='home'){
+    if(carouselTimer){clearInterval(carouselTimer);carouselTimer=null;}
+    return;
+  }
+  updateCarousel();
+  startCarousel();
+}
 function home() {
   return `<section class="cc-landing" aria-labelledby="landing-title">
     <div class="cc-casting-carousel" role="region" aria-roledescription="carousel" aria-label="Casting portraits">
@@ -122,12 +146,26 @@ function go(page) {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', readRoute);
-function render(){root.dataset.page=state.page;root.querySelector('.cc-header').classList?.remove('cc-nav-open');root.querySelector('[data-menu]').setAttribute?.('aria-expanded','false');const pages={home,talents:roster,profile,magazine,notices:noticeBoard,register,subscribe,contact,brand,privacy,story:storyPage,editor};main.innerHTML=(pages[state.page]||home)();if(state.page==='brand')main.innerHTML+='<section class="cc-section"><button class="cc-button cc-dark" data-page="editor">Preview Magazine editor</button></section>';root.querySelectorAll('.cc-header nav [data-page]').forEach(b=>{if(b.dataset.page===state.page||(state.page==='profile'&&b.dataset.page==='talents'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});root.querySelector('#cc-member-nav').textContent=state.member?'Member preview':'Subscribe';if(state.page==='talents')renderResults();root.querySelector('#cc-status').textContent=state.page==='profile'?'Talent profile opened':state.page+' page opened';}
+function render(){root.dataset.page=state.page;root.querySelector('.cc-header').classList?.remove('cc-nav-open');root.querySelector('[data-menu]').setAttribute?.('aria-expanded','false');const pages={home,talents:roster,profile,magazine,notices:noticeBoard,register,subscribe,contact,brand,privacy,story:storyPage,editor};main.innerHTML=(pages[state.page]||home)();if(state.page==='brand')main.innerHTML+='<section class="cc-section"><button class="cc-button cc-dark" data-page="editor">Preview Magazine editor</button></section>';root.querySelectorAll('.cc-header nav [data-page]').forEach(b=>{if(b.dataset.page===state.page||(state.page==='profile'&&b.dataset.page==='talents'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});root.querySelector('#cc-member-nav').textContent=state.member?'Member preview':'Subscribe';if(state.page==='talents')renderResults();syncCarousel();root.querySelector('#cc-status').textContent=state.page==='profile'?'Talent profile opened':state.page+' page opened';}
 function modal(content,cls=''){lastFocus=document.activeElement;overlay.innerHTML=`<div class="cc-dialog ${cls}" role="dialog" aria-modal="true" aria-labelledby="cc-modal-title"><button class="cc-close" data-close aria-label="Close dialog">×</button>${content}</div>`;overlay.hidden=false;root.querySelectorAll('.cc-header,#cc-main,.cc-footer').forEach(e=>e.inert=true);overlay.querySelector('[data-close]').focus();overlay.querySelector('.cc-dialog').scrollIntoView?.({block:'center'});}
 function closeModal(){if(overlay.hidden)return;overlay.hidden=true;overlay.innerHTML='';root.querySelectorAll('.cc-header,#cc-main,.cc-footer').forEach(e=>e.inert=false);if(lastFocus?.isConnected)lastFocus.focus();}
 function gate(){let t=talents.find(x=>x.id===state.talentId);modal(`<p class="cc-eyebrow">A little more access. A lot more possibility.</p><h2 id="cc-modal-title">Get to know<br>${esc(t.name.split(' ')[0])}’s work.</h2><p>Subscribe to watch this showreel and explore the complete professional profile. Talent contact details remain private.</p><div class="cc-actions">${action('Explore membership','subscribe','cc-dark')}<button class="cc-text-button" data-close>Continue browsing</button></div><p style="font-size:12px">You’ll return to ${esc(t.name)} after subscribing.</p>`);state.returnToTalent=true;}
 function saveForm(){let form=root.querySelector('#cc-regform');if(!form)return;form.querySelectorAll('input,textarea,select').forEach(el=>{if(el.type==='file')return;formData[el.name]=el.type==='checkbox'?el.checked:el.value;});}
 root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.page){if(state.page==='register')saveForm();if(b.dataset.page!=='contact')state.enquiryTalent=null;go(b.dataset.page);}else if(b.dataset.talent){state.talentId=b.dataset.talent;go('profile');}else if(b.hasAttribute('data-clear')){state.filters={q:'',gender:'All',age:'All',city:'All',lang:'All',skill:'All',letter:'All'};render();}else if(b.dataset.letter){state.filters.letter=b.dataset.letter;renderResults();}else if(b.hasAttribute('data-showreel')){if(!state.member)gate();else modal(`<p class="cc-eyebrow">Member showreel</p><h2 id="cc-modal-title">The performer in motion.</h2><div class="cc-story-art" style="height:210px">${imageTag(talents.find(t=>t.id===state.talentId).photo,'Showreel cover placeholder')}<span class="cc-play" aria-hidden="true">▷</span></div><p>Showreel player placeholder. The approved performance link will open here for subscribed visitors.</p>`);}else if(b.hasAttribute('data-gate'))gate();else if(b.hasAttribute('data-enquire')){state.enquiryTalent=state.talentId;go('contact');}else if(b.hasAttribute('data-close'))closeModal();else if(b.hasAttribute('data-photo')){let t=talents.find(t=>t.id===state.talentId);modal(`<h2 id="cc-modal-title">${esc(t.name)}</h2>${talentPortrait(t)}${Number.isInteger(t.photo) ? `<p>Illustrative profile · <a href="https://www.pexels.com/photo/${photoIds[t.photo]}/" target="_blank" rel="noopener">Photo on Pexels</a></p>` : ''}`,'cc-lightbox');}else if(b.dataset.mag){state.magazine=b.dataset.mag;render();}else if(b.dataset.story){state.storyId=b.dataset.story;go('story');}else if(b.dataset.noticeFilter){state.notice=b.dataset.noticeFilter;render();}else if(b.dataset.notice){let n=notices.find(x=>x.id===b.dataset.notice);modal(`<p class="cc-eyebrow">${n.type} · ${n.status}</p><h2 id="cc-modal-title">${esc(n.title)}</h2><p>${esc(n.body)}</p><p>${esc(n.detail)}</p><p>Deadline: ${n.date} ${n.month}${n.id.startsWith('notice-')?'':' · Sample notice'}</p>${n.open?'<button class="cc-button cc-dark" data-apply="'+n.id+'">Register interest</button>':''}`);}else if(b.dataset.apply){state.applicationNotice=b.dataset.apply;state.regStep=0;go('register');}else if(b.hasAttribute('data-step')){saveForm();let next=Number(b.dataset.step);let form=root.querySelector('#cc-regform');if(next>state.regStep&&!form.reportValidity())return;state.regStep=next;render();}else if(b.hasAttribute('data-reg-back')){saveForm();state.regStep=Math.max(0,state.regStep-1);render();}else if(b.hasAttribute('data-video-demo'))modal('<h2 id="cc-modal-title">Video link preview</h2><p>This cover will open or embed your uploaded video URL. No final video has been supplied for this concept.</p>');else if(b.id==='cc-reset'){state.member=false;state.returnToTalent=false;formData={};state.regStep=0;go('home');}});
+root.addEventListener('click',e=>{
+  const button=e.target.closest('[data-slide]');
+  if(!button)return;
+  if(button.dataset.slide==='play'){
+    carouselPaused=!carouselPaused;
+    if(carouselPaused&&carouselTimer){clearInterval(carouselTimer);carouselTimer=null;}
+    updateCarousel();
+    startCarousel();
+    return;
+  }
+  carouselIndex+=button.dataset.slide==='prev'?-1:1;
+  updateCarousel();
+  if(carouselTimer){clearInterval(carouselTimer);carouselTimer=null;startCarousel();}
+});
 root.addEventListener('input',e=>{if(e.target.hasAttribute('data-search')){state.filters.q=e.target.value;renderResults();}});
 root.addEventListener('change',e=>{if(e.target.dataset.filter){state.filters[e.target.dataset.filter]=e.target.value;renderResults();}});
 root.addEventListener('submit',e=>{e.preventDefault();let f=e.target;if(f.id==='cc-regform'){saveForm();if(state.regStep<5){state.regStep++;render();}else{main.innerHTML=`<section class="cc-section cc-success"><p class="cc-eyebrow">Application flow complete</p><h2>Here’s to your next chapter.</h2><p>The live website will send your profile to Casting Call for review. This preview has not saved any personal data or uploaded any files.</p>${action('Explore the roster','talents','cc-dark')}</section>`;formData={};state.regStep=0;}}else if(f.id==='cc-subscribe-form'){state.member=true;if(state.returnToTalent){state.returnToTalent=false;go('profile');}else go('talents');}else if(f.id==='cc-contact-form'){modal('<p class="cc-eyebrow">Enquiry flow preview</p><h2 id="cc-modal-title">The conversation starts here.</h2><p>The live form will deliver your brief to Casting Call. This demonstration has not sent a message.</p>');}});
