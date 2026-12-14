@@ -313,3 +313,29 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
 @media(max-width:600px) {
   #casting-call-design .cc-director-note { width: min(320px, calc(100vw - 2 * var(--studio-edge))); }
 }
+
+/* Mobile hero: keep the portrait, copy, controls and director card in a clear flow. */
+@media(max-width:600px) {
+  #casting-call-design .cc-landing {
+    display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+    min-height:0; padding:0 0 1.5rem;
+  }
+  #casting-call-design .cc-casting-carousel {
+    position:relative; inset:auto; flex:none; width:100%; height:clamp(16rem, 82vw, 23rem);
+  }
+  #casting-call-design .cc-slide img { width:100%; height:100%; object-position:50% 25%; }
+  #casting-call-design .cc-slide-controls {
+    position:relative; top:auto; right:auto; bottom:auto; left:auto; z-index:3;
+    align-self:flex-start; margin:-3.35rem 0 1.1rem var(--studio-edge);
+  }
+  #casting-call-design .cc-landing-content { width:100%; max-width:none; padding:0 var(--studio-edge); }
+  #casting-call-design .cc-landing .cc-eyebrow { font-size:10px; letter-spacing:.15em; }
+  #casting-call-design .cc-landing h1 { font-size:clamp(3.6rem, 14vw, 4.7rem); line-height:.9; margin:1rem 0; }
+  #casting-call-design .cc-landing-description { max-width:28rem; font-size:15px; }
+  #casting-call-design .cc-landing-actions { gap:16px; margin-top:1.25rem; }
+  #casting-call-design .cc-director-note {
+    position:relative; inset:auto; align-self:flex-start;
+    width:min(320px, calc(100vw - 2 * var(--studio-edge)));
+    max-width:none; margin:1.4rem var(--studio-edge) 0;
+  }
+}
