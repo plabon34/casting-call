@@ -347,3 +347,8 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
     max-width:none; margin:0 var(--studio-edge) 0;
   }
 }
+
+/* Center the featured portrait within the narrow mobile crop. */
+@media(max-width:600px) {
+  #casting-call-design .cc-slide img { object-position:70% 22%; }
+}
