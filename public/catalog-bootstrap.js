@@ -8,6 +8,6 @@
     console.info('Using the bundled casting directory until the Supabase API is ready.');
   }
   const app = document.createElement('script');
-  app.src = './app.js';
+  app.src = './app.js?v=carousel-control-layout-4';
   document.body.append(app);
 })();

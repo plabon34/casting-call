@@ -31,12 +31,12 @@ function home() {
           <img src="${src}" alt="Casting portrait ${i + 1} of ${carouselImages.length}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
         </div>`).join('')}
       </div></div>
-      <div class="cc-slide-controls">
-        <button type="button" data-slide="prev" aria-label="Previous portrait">‹</button>
-        <span data-position>1 / ${carouselImages.length}</span>
-        <button type="button" data-slide="next" aria-label="Next portrait">›</button>
-        <button type="button" data-slide="play" aria-label="Pause slideshow">Ⅱ</button>
-      </div>
+    </div>
+    <div class="cc-slide-controls">
+      <button type="button" data-slide="prev" aria-label="Previous portrait">‹</button>
+      <span data-position>1 / ${carouselImages.length}</span>
+      <button type="button" data-slide="next" aria-label="Next portrait">›</button>
+      <button type="button" data-slide="play" aria-label="Pause slideshow">Ⅱ</button>
     </div>
     <div class="cc-landing-content">
       <p class="cc-eyebrow">Independent casting &nbsp;/&nbsp; Bangladesh</p>
