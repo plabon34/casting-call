@@ -314,28 +314,36 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
   #casting-call-design .cc-director-note { width: min(320px, calc(100vw - 2 * var(--studio-edge))); }
 }
 
-/* Mobile hero: keep the portrait, copy, controls and director card in a clear flow. */
+/* Mobile hero: layer the copy on the carousel portrait; keep the director card below. */
 @media(max-width:600px) {
   #casting-call-design .cc-landing {
-    display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
-    min-height:0; padding:0 0 1.5rem;
+    display:block; position:relative; min-height:0;
+    padding:clamp(36rem, 130vw, 44rem) 0 1.5rem; overflow:hidden;
   }
   #casting-call-design .cc-casting-carousel {
-    position:relative; inset:auto; flex:none; width:100%; height:clamp(16rem, 82vw, 23rem);
+    position:absolute; inset:0 0 auto; width:100%; height:clamp(36rem, 130vw, 44rem);
+    z-index:0; background:var(--cc-aub);
   }
-  #casting-call-design .cc-slide img { width:100%; height:100%; object-position:50% 25%; }
+  #casting-call-design .cc-slide img { width:100%; height:100%; object-position:50% 22%; filter:saturate(.62) brightness(.82); }
+  #casting-call-design .cc-casting-carousel:after {
+    content:''; position:absolute; inset:18% 0 0; z-index:1; pointer-events:none;
+    background:linear-gradient(180deg,transparent 0%,#3c263342 26%,#3c2633d9 76%,#3c2633 100%);
+  }
   #casting-call-design .cc-slide-controls {
-    position:relative; top:auto; right:auto; bottom:auto; left:auto; z-index:3;
-    align-self:flex-start; margin:-3.35rem 0 1.1rem var(--studio-edge);
+    position:absolute; top:calc(clamp(36rem, 130vw, 44rem) - 3.25rem);
+    right:auto; bottom:auto; left:var(--studio-edge); z-index:4;
   }
-  #casting-call-design .cc-landing-content { width:100%; max-width:none; padding:0 var(--studio-edge); }
+  #casting-call-design .cc-landing-content {
+    position:absolute; top:clamp(14rem, 54vw, 20rem); right:var(--studio-edge); left:var(--studio-edge);
+    z-index:3; width:auto; max-width:34rem; padding:0;
+  }
   #casting-call-design .cc-landing .cc-eyebrow { font-size:10px; letter-spacing:.15em; }
   #casting-call-design .cc-landing h1 { font-size:clamp(3.6rem, 14vw, 4.7rem); line-height:.9; margin:1rem 0; }
   #casting-call-design .cc-landing-description { max-width:28rem; font-size:15px; }
   #casting-call-design .cc-landing-actions { gap:16px; margin-top:1.25rem; }
   #casting-call-design .cc-director-note {
-    position:relative; inset:auto; align-self:flex-start;
+    position:relative; inset:auto; z-index:2;
     width:min(320px, calc(100vw - 2 * var(--studio-edge)));
-    max-width:none; margin:1.4rem var(--studio-edge) 0;
+    max-width:none; margin:0 var(--studio-edge) 0;
   }
 }
