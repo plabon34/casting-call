@@ -186,6 +186,7 @@ body{margin:0;background:#24151f}#casting-call-design{max-width:none;margin:0 au
   #casting-call-design .cc-landing { display: flex; flex-direction: column; min-height: 0; }
   #casting-call-design .cc-casting-carousel { position: relative; inset: auto; width: 100%; height: clamp(18rem,80vw,28rem); }
   #casting-call-design .cc-landing-content { width: 100%; }
+  #casting-call-design .cc-slide-controls { top: auto; bottom: .75rem; left: var(--studio-edge); right: auto; }
 }
 @media(prefers-reduced-motion: reduce) { .cc-slide-track { transition: none; } }
 
