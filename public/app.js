@@ -47,6 +47,14 @@ function home() {
         <button class="cc-text-button" data-page="contact">Enquire about a project</button>
       </div>
     </div>
+    <button class="cc-director-note" type="button" data-director aria-label="Meet the casting director">
+      ${imageTag(14,'Casting director portrait placeholder')}
+      <span>
+        <p>CASTING DIRECTOR</p>
+        <span class="cc-text-button">Meet the director</span>
+        <small>Portrait placeholder</small>
+      </span>
+    </button>
   </section>`;
 }
 
